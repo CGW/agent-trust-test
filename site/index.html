@@ -70,7 +70,7 @@ main{min-width:0}
     <a href="#failures" data-s="failures">Three misleading answers</a>
     <a href="#tried" data-s="tried">What didn't work</a>
     <a href="#cost" data-s="cost">Cost</a>
-    <a href="#quality" data-s="quality">Why trust it</a>
+    <a href="#quality" data-s="quality">Testing the 91%</a>
     <a href="#method" data-s="method">Method and limits</a>
     <a href="#next" data-s="next">Next</a>
   </nav></aside>
@@ -241,8 +241,15 @@ tr.grp td{font-weight:600;padding-top:18px;color:var(--ink);border-bottom:2px so
 @media(max-width:860px){.q4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band" id="quality" style="background:var(--card)"><div class="wrap">
-  <h2>Why the 91% can be trusted</h2>
-  <p>A test like this can flatter the result in four ways. Each one was checked, and none explains the gap.</p>
+  <h2>Testing our 91% result</h2>
+  <p>Is 91% against 81% a real difference, or noise from 54 questions? Each question was scored on 3 runs per setup, then compared question by question.</p>
+  <div class="figs" style="margin:6px 0 22px">
+    <div><div class="fig">+9 pts <small>95% range: &minus;2 to +21</small></div><div class="cap"><b>All 54 questions.</b> Promising, not proven: the range still includes no difference (p&nbsp;=&nbsp;0.15).</div></div>
+    <div><div class="fig">6 to 0 <small>p = 0.03</small></div><div class="cap"><b>12 held-out traps.</b> Test 2 was right on 6 traps where Sonnet was wrong; Sonnet never won one back. Unlikely to be chance.</div></div>
+    <div><div class="fig">&minus;3 pts <small>p = 0.64</small></div><div class="cap"><b>39 original questions.</b> No real difference. The checks don't help here, and don't hurt.</div></div>
+  </div>
+  <p><b>So what:</b> the gain is real where the checks apply, on mix and freshness traps. The overall 91% vs 81% depends on how many such questions people ask. A test with more trap-type questions would settle it.</p>
+  <p class="cap">Method: per-question difference in the share of 3 runs correct, 20,000 bootstrap and sign-flip resamples over questions; exact sign test on questions where the two setups' majority verdicts differed. The four checks below rule out a flawed test, not chance.</p>
   <div class="fails">
     <article class="fail" style="background:var(--bg)">
       <h3>Wrong answer keys</h3>
