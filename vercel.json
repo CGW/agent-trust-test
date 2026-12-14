@@ -1,5 +1,8 @@
 {
   "buildCommand": "",
   "outputDirectory": "site",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/:path*", "destination": "https://cgw-portfolio.vercel.app/clickhouse/", "permanent": false }
+  ]
 }

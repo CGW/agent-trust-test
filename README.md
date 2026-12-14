@@ -1,6 +1,6 @@
 # clickhouse-agent-trust-test
 
-**Findings page:** https://agent-trust-test.vercel.app
+**Findings page:** https://cgw-portfolio.vercel.app/clickhouse/
 
 **Can you trust the agent's answer?** A small, independent test of an AI agent answering plain-English questions about UK house sales through ClickHouse's open-source MCP server. Every answer is graded against a SQL answer key, and the test measures what makes answers more trustworthy and cheaper.
 
