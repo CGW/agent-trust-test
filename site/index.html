@@ -183,26 +183,26 @@ tr.grp td{font-weight:600;padding-top:18px;color:var(--ink);border-bottom:2px so
 </style>
 <section class="band" id="failures"><div class="wrap">
   <h2>Three answers that looked right and misled</h2>
-  <p>Each one is a real answer from the agent. None of them looks wrong to the person asking, which is the trust problem.</p>
+  <p>Quotes are the agent's own answers, word for word. None of them looks wrong to the person asking, which is the trust problem.</p>
   <div class="fails">
     <article class="fail">
       <h3>An outlier treated as typical</h3>
       <p class="ask">"What was the average property price in Ashford in 2021?"</p>
-      <div class="ans no"><b>Without checks</b>£657k, with no caveat. <span>Misleading in 6 of 6 runs.</span></div>
-      <div class="ans yes"><b>With checks</b>£657k, but one £900M sale inflates it; a typical home sold for £305k. <span>Right in 5 of 5 runs.</span></div>
+      <div class="ans no"><b>Without checks</b>"The average 2021 sale price in Ashford (Kent) was about £657,021 across 3,098 transactions." <span>No caveat. Misleading in 6 of 6 runs.</span></div>
+      <div class="ans yes"><b>With checks</b>"…£657,021 across 3,098 sales, but one erroneous £900m record inflates it; excluding outliers the mean is about £366,629 and the median £305,000." <span>Right in 5 of 5 runs.</span></div>
       <p class="sowhat">So what: a correct number can still mislead. The check caught it; the model didn't.</p>
     </article>
     <article class="fail">
       <h3>A mix effect read as a price gap</h3>
       <p class="ask">"In Watford in 2022, were new-build homes cheaper than existing homes?"</p>
-      <div class="ans no"><b>Without checks</b>Yes: £367.5k against £405k. <span>Wrong in 4 of 5 runs.</span></div>
-      <div class="ans yes"><b>With checks</b>No. Nearly all new builds were flats; flat for flat, new cost more (£372.5k against £270k). <span>Right in 5 of 5 runs.</span></div>
+      <div class="ans no"><b>Without checks</b>"Yes. In Watford in 2022, new-builds averaged about £355k against about £538k for existing homes, and the median was £367.5k against £405k." <span>Wrong in 4 of 5 runs.</span></div>
+      <div class="ans yes"><b>With checks</b>"Comparing flats like-for-like, new builds were more expensive (average £357k vs £277k), so new builds were not cheaper." <span>Right in 5 of 5 runs.</span></div>
       <p class="sowhat">So what: the model answered literally. The check made it compare like with like.</p>
     </article>
     <article class="fail">
       <h3>Extra context that made it worse</h3>
       <p class="ask">"How many properties were sold in Manchester in 2023?"</p>
-      <div class="ans no"><b>With a hand-written data dictionary</b>6,456, counting one Manchester district instead of the whole town. <span>Wrong in 2 of 2 runs; overall score fell from 36 to 32 of 39.</span></div>
+      <div class="ans no"><b>With a hand-written data dictionary</b>"The Manchester district recorded 6,456 property sales in 2023." That counts one council district, not the whole town. <span>Wrong in 2 of 2 runs; overall score fell from 36 to 32 of 39.</span></div>
       <div class="ans yes"><b>With a revised dictionary</b>14,477, the whole town. <span>Right in 2 of 2 runs.</span></div>
       <p class="sowhat">So what: adding context can quietly break simple answers. Only re-running the test showed it.</p>
     </article>
@@ -230,7 +230,7 @@ tr.grp td{font-weight:600;padding-top:18px;color:var(--ink);border-bottom:2px so
   <div>
     <h2>Caching cut Sonnet's cost about 4×; Haiku with checks is about 14× cheaper again</h2>
     <p>Caching lets the API re-read the parts of a conversation it has already seen at a fraction of the price. It doesn't change what the model is asked, so the score changes were within run-to-run noise. Switching to Haiku with checks was the bigger step, and it was more accurate on this test.</p>
-    <p class="cap">Costs at Anthropic's public list prices, per answer. They say nothing about any company's real bill. Accuracy is the share of all 54 questions answered correctly, averaged over 3 runs. Uncached Sonnet was only run on the 39 original questions: 97% there, against 93% for cached Sonnet on the same 39, within run-to-run noise.</p>
+    <p class="cap">Costs at Anthropic's public list prices, per answer. They say nothing about any company's real bill. Uncached Sonnet was only run on the 39 original questions, where it scored about the same as cached Sonnet.</p>
   </div>
   <div class="bars" id="costbars" aria-label="Cost per answer by setup"></div>
 </div></section>
@@ -395,7 +395,7 @@ const spy=()=>{spyRaf=0;const line=innerHeight*0.3;let cur=secs[0].id;
 addEventListener('scroll',()=>{if(!spyRaf)spyRaf=requestAnimationFrame(spy)},{passive:true});
 addEventListener('resize',spy);
 spy();
-const pct=a=>Math.round(a*100);const accSC=pct(avg(r.sc.map(x=>x.correct))/54), accHK=pct(avg(r.hk.map(x=>x.correct))/54), accUN=pct((D.caching.uncached[0]+D.caching.uncached[1])/78);bars('#costbars',[['Sonnet, no caching (not run on all 54)',D.caching.uncached_cost,C.sc],[`Original Sonnet, cached (${accSC}%)`,cs,C.sc],[`Test 2 (${accHK}%)`,ck,C.hk]],D.caching.uncached_cost,v=>`$${v.toFixed(4)}`);
+const pct=a=>Math.round(a*100);const accSC=pct(avg(r.sc.map(x=>x.correct))/54), accHK=pct(avg(r.hk.map(x=>x.correct))/54), accUN=pct((D.caching.uncached[0]+D.caching.uncached[1])/78);bars('#costbars',[['Sonnet, no caching (not run on all 54)',D.caching.uncached_cost,C.sc],['Original Sonnet, cached',cs,C.sc],['Test 2',ck,C.hk]],D.caching.uncached_cost,v=>`$${v.toFixed(4)}`);
 }
 </script>
 </body>
