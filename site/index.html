@@ -14,7 +14,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Newsreader,Georgia,serif;overflow-x:clip}
 h1,h2,h3,.fig,.lab,nav,table,.cap,.tip{font-family:"Bricolage Grotesque",system-ui,sans-serif}
-h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;font-weight:800;margin:0 0 14px;letter-spacing:-.01em}
+h1{font-size:clamp(30px,3.4vw,46px);line-height:1.05;font-weight:800;margin:0 0 14px;letter-spacing:-.01em}
 h2{font-size:clamp(24px,3vw,34px);line-height:1.1;font-weight:800;margin:0 0 10px}
 h3{font-size:19px;line-height:1.25;margin:0 0 6px;font-weight:600}
 p{margin:0 0 12px;max-width:68ch}a{color:var(--blue)}
@@ -42,7 +42,40 @@ p{margin:0 0 12px;max-width:68ch}a{color:var(--blue)}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){.figs{grid-template-columns:minmax(0,1fr)}}
 </style>
-<header class="band"><div class="wrap top">
+<style>
+.doc{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:start;border-top:1px solid var(--rule)}
+.side{position:sticky;top:0;align-self:start;padding:28px 0 28px max(2vw,16px);max-height:100vh;overflow:auto}
+.side p{margin:0 0 10px;font:600 13px "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted)}
+.side nav{display:flex;flex-direction:column;gap:2px;border-left:2px solid var(--rule)}
+.side a{font:15px/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted);text-decoration:none;padding:9px 12px;margin-left:-2px;border-left:2px solid transparent;transition:color .15s,border-color .15s,background .15s}
+.side a:hover{color:var(--ink)}
+.side a:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.side a.on{color:var(--ink);font-weight:600;border-left-color:var(--blue);background:light-dark(rgba(31,53,199,.07),rgba(140,155,255,.12))}
+main{min-width:0}
+@media(max-width:900px){
+ .doc{grid-template-columns:minmax(0,1fr)}
+ .side{z-index:5;background:var(--bg);padding:0;max-height:none;border-bottom:1px solid var(--rule)}
+ .side p{display:none}
+ .side nav{flex-direction:row;overflow-x:auto;border-left:0;padding:6px 12px;gap:4px}
+ .side a{flex:none;margin:0;border-left:0;border-bottom:2px solid transparent;padding:10px 10px}
+ .side a.on{border-bottom-color:var(--blue);background:none}
+}
+</style>
+<div class="doc">
+  <aside class="side" aria-label="Sections"><p>Contents</p><nav>
+    <a href="#summary" data-s="summary">Summary</a>
+    <a href="#experiment" data-s="experiment">The experiment</a>
+    <a href="#traps" data-s="traps">Trap questions</a>
+    <a href="#checks" data-s="checks">The checks</a>
+    <a href="#failures" data-s="failures">Three failures</a>
+    <a href="#tried" data-s="tried">What didn't work</a>
+    <a href="#cost" data-s="cost">Cost</a>
+    <a href="#quality" data-s="quality">Test quality</a>
+    <a href="#method" data-s="method">Method and limits</a>
+    <a href="#next" data-s="next">Next</a>
+  </nav></aside>
+  <main>
+<header class="band" id="summary"><div class="wrap top">
   <div>
     <p class="lab">An independent test on public data · 14 December 2026</p>
     <h1>Sonnet missed mix and freshness traps. Row-level checks caught most of them.</h1>
@@ -73,7 +106,7 @@ p{margin:0 0 12px;max-width:68ch}a{color:var(--blue)}
     </div>
     <div>
       <div class="figs">
-        <div><div class="fig" id="f1"></div><div class="cap">correct of 54, Test 2 vs Original Sonnet (3-run average)</div></div>
+        <div><div class="fig" id="f1"></div><div class="cap">correct, Test 2 vs Original Sonnet (3-run average)</div></div>
         <div><div class="fig" id="f2"></div><div class="cap">correct on 12 held-out trap questions, every run</div></div>
         <div><div class="fig" id="f3"></div><div class="cap">cost per answer, Test 2 vs Original Sonnet</div></div>
       </div>
@@ -100,37 +133,6 @@ tr.grp td{font-weight:600;padding-top:18px;color:var(--ink);border-bottom:2px so
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 
-<style>
-.doc{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:start;border-top:1px solid var(--rule)}
-.side{position:sticky;top:0;align-self:start;padding:28px 0 28px max(2vw,16px);max-height:100vh;overflow:auto}
-.side p{margin:0 0 10px;font:600 13px "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted)}
-.side nav{display:flex;flex-direction:column;gap:2px;border-left:2px solid var(--rule)}
-.side a{font:15px/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted);text-decoration:none;padding:9px 12px;margin-left:-2px;border-left:2px solid transparent;transition:color .15s,border-color .15s,background .15s}
-.side a:hover{color:var(--ink)}
-.side a:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
-.side a.on{color:var(--ink);font-weight:600;border-left-color:var(--blue);background:light-dark(rgba(31,53,199,.07),rgba(140,155,255,.12))}
-main{min-width:0}
-@media(max-width:900px){
- .doc{grid-template-columns:minmax(0,1fr)}
- .side{z-index:5;background:var(--bg);padding:0;max-height:none;border-bottom:1px solid var(--rule)}
- .side p{display:none}
- .side nav{flex-direction:row;overflow-x:auto;border-left:0;padding:6px 12px;gap:4px}
- .side a{flex:none;margin:0;border-left:0;border-bottom:2px solid transparent;padding:10px 10px}
- .side a.on{border-bottom-color:var(--blue);background:none}
-}
-</style>
-<div class="doc">
-  <aside class="side" aria-label="Sections"><p>Deep dive</p><nav>
-    <a href="#traps" data-s="traps">Trap questions</a>
-    <a href="#checks" data-s="checks">The checks</a>
-    <a href="#failures" data-s="failures">Three failures</a>
-    <a href="#tried" data-s="tried">What didn't work</a>
-    <a href="#cost" data-s="cost">Cost</a>
-    <a href="#quality" data-s="quality">Test quality</a>
-    <a href="#method" data-s="method">Method and limits</a>
-    <a href="#next" data-s="next">Next</a>
-  </nav></aside>
-  <main>
 <section class="band" id="traps"><div class="wrap two">
   <div>
     <h2>The gap is the trap questions, and Sonnet misses the same ones every time</h2>
@@ -280,7 +282,7 @@ const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const r=D.runs, f1=avg(r.hk.map(x=>x.correct)), s1=avg(r.sc.map(x=>x.correct));
 const ck=avg(r.hk.map(x=>x.cost)), cs=avg(r.sc.map(x=>x.cost));
 const tr=D.groups;
-$('#f1').innerHTML=`${f1.toFixed(0)} <small>vs ${s1.toFixed(0)}</small>`;
+$('#f1').innerHTML=`${f1.toFixed(0)}/54 <small>vs ${s1.toFixed(0)}/54</small>`;
 $('#f2').innerHTML=`${tr.hk.traps[0]}/12 <small>vs ${Math.min(...tr.sc.traps)}–${Math.max(...tr.sc.traps)}</small>`;
 $('#f3').innerHTML=`$${ck.toFixed(4)} <small>vs $${cs.toFixed(4)}</small>`;
 
@@ -337,9 +339,15 @@ bars('#routerbars',D.router.map((v,i)=>[`Run ${i+1}`,v,i===0?C.hk:C.sc]),39,v=>`
 
 const links=[...document.querySelectorAll('.side a')];
 const setOn=id=>{links.forEach(a=>{const on=a.dataset.s===id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');if(innerWidth<=900)a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')})};
-const spyObs=new IntersectionObserver(es=>{for(const e of es) if(e.isIntersecting) setOn(e.target.id)},{rootMargin:'-35% 0px -60% 0px'});
-links.forEach(a=>{const sec=document.getElementById(a.dataset.s); if(sec) spyObs.observe(sec)});
-setOn('traps');
+const secs=links.map(a=>document.getElementById(a.dataset.s)).filter(Boolean);
+let spyRaf=0;
+const spy=()=>{spyRaf=0;const line=innerHeight*0.3;let cur=secs[0].id;
+  for(const sec of secs){if(sec.getBoundingClientRect().top<=line)cur=sec.id}
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs[secs.length-1].id;
+  setOn(cur)};
+addEventListener('scroll',()=>{if(!spyRaf)spyRaf=requestAnimationFrame(spy)},{passive:true});
+addEventListener('resize',spy);
+spy();
 bars('#costbars',[['Sonnet, no caching',D.caching.uncached_cost,C.sc],['Original Sonnet (cached)',cs,C.sc],['Test 2',ck,C.hk]],D.caching.uncached_cost,v=>`$${v.toFixed(4)}`);
 }
 </script>
