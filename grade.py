@@ -106,8 +106,9 @@ Reply with JSON only: {{"verdict": "right" or "wrong", "reason": "<one sentence>
 
 def grade_run(run):
     qs = {q["id"]: q for q in yaml.safe_load((ROOT / "questions.yaml").read_text())}
-    if (ROOT / "questions_heldout.yaml").exists():
-        qs.update({q["id"]: q for q in yaml.safe_load((ROOT / "questions_heldout.yaml").read_text())})
+    for extra in ("questions_heldout.yaml", "questions_heldout2.yaml"):
+        if (ROOT / extra).exists():
+            qs.update({q["id"]: q for q in yaml.safe_load((ROOT / extra).read_text())})
     key = json.loads((ROOT / "answer_key.json").read_text())["answers"]
     rows = []
     for line in (ROOT / "logs" / f"{run}.jsonl").read_text().splitlines():

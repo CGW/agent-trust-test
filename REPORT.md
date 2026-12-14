@@ -2,24 +2,24 @@
 
 **What I tested.** A Claude agent answers plain-English questions about 31.8 million UK house sales (HM Land Registry Price Paid data) through ClickHouse's open-source MCP server, `mcp-clickhouse`. Every answer is graded against an answer key computed by SQL. For example, ask "What was the average property price in Walsall in 2018?" A correct number (£497k) can still mislead, because one £415M sale drags the average far above a typical home (median £155k). So the test checks judgment as well as arithmetic.
 
-**Setup.** 45 questions: 10 easy, 10 medium, 10 tricky, 9 hard, plus 6 held-out questions written and locked (hash in `questions_heldout.yaml.sha256`) before the fix below existed. Models: Claude Sonnet 5.5 and Claude Haiku 5.5. Free-text answers were graded by a Claude Haiku judge: 3 votes per answer, majority wins. The judge caught 8 out of 8 deliberately wrong answers in a calibration check. Costs are per answer at Anthropic's public list prices, not anyone's real bill. Database: a ClickHouse Cloud trial with the same snapshot as ClickHouse's public playground (all 39 checked answers matched).
+**Setup.** 54 questions: 10 easy, 10 medium, 10 tricky and 9 hard, plus 15 held-out questions written and locked (hashes in `questions_heldout*.sha256`) before any run on them. Six of the held-out questions were written before the fix below existed. The held-out set has 12 trap questions and 3 plain controls. Models: Claude Sonnet 5.5 and Claude Haiku 5.5. Free-text answers were graded by a Claude Haiku judge: 3 votes per answer, majority wins. The judge caught 8 out of 8 deliberately wrong answers in a calibration check. Costs are per answer at Anthropic's public list prices, not anyone's real bill. Database: a ClickHouse Cloud trial with the same snapshot as ClickHouse's public playground (all 39 checked answers matched).
 
-## Results (2 runs per setup)
+## Results (3 fresh runs per setup, all 54 questions, all with prompt caching)
 
-| Setup | Correct of 45 | Held-out traps (of 6) | Cost per answer |
-|---|---|---|---|
-| Haiku 5.5 | 38, 38 | 2, 2 | $0.0023 |
-| **Haiku 5.5 + data checks** | **40, 43** | **5, 5** | **$0.0009** |
-| Sonnet 5.5, cached prompts | 39, 39 | 2, 3 | $0.0137 |
-| **Sonnet 5.5, cached + data checks** | **44, 42** | **5, 5** | **$0.0144** |
-| *Sonnet 5.5, no caching (39 questions only)* | *39, 37 of 39* | *not run* | *$0.0526* |
+| Setup | Correct of 54 | 12 held-out traps | 3 plain controls | 39 original questions | Cost per answer |
+|---|---|---|---|---|---|
+| **Haiku 5.5 + data checks** | **49, 49, 49** | **11, 11, 11** | 3, 3, 3 | 35, 35, 35 | **$0.0009** |
+| Sonnet 5.5, no checks | 43, 45, 44 | 4, 6, 5 | 3, 3, 3 | 36, 37, 36 | $0.0125 |
+| Haiku 5.5, no checks | 37, 42, 36 | 2, 4, 1 | 2, 3, 2 | 33, 35, 33 | $0.0009 |
 
-Haiku without checks ran without prompt caching; the other three setups used it, so part of Haiku's cost drop comes from caching. Accuracy is unaffected by caching.
+The success bar was set before these runs: Haiku with checks must average at least Sonnet's score, by more than the run-to-run spread. It did, 49 against 44, at about 1/14 of the cost. The lead comes from the trap questions. On the 39 original questions, Sonnet is still slightly ahead (36.3 against 35 on average). Earlier rounds (2 runs per setup) pointed the same way: Sonnet with checks scored 44 and 42 of 45. Prompt caching cut Sonnet's cost per answer about 4×, from $0.053 to $0.013.
 
 **The data checks** run automatically after every query the agent makes. They look only at the rows the agent itself selected and add a one-line note when:
 - a few extreme sales move the average by 25% or more;
 - the latest months are under-filled because of registration lag;
 - new builds and existing homes have very different property mixes.
+
+They cost nothing extra in practice. Sonnet catches outliers by itself, but across 3 runs it never handled 5 of the 6 held-out mix and partial-month questions correctly; the checks fixed those for both models.
 
 ## Three real failures
 
@@ -30,8 +30,8 @@ Haiku without checks ran without prompt caching; the other three setups used it,
 ## What the fixes changed, and what they didn't
 
 - **The checks worked where the model's own judgment didn't.** Asked to flag answers it was unsure of, Haiku flagged 19 answers across 4 runs, but only 1 of its 11 actual mistakes. Escalating on self-reported confidence didn't help.
-- **Prompt caching was the biggest cost lever:** Sonnet's cost per answer fell about 4×, with scores inside run-to-run noise (36 to 39 across 4 runs).
-- **Not fixed:** "How many homes were sold in Manchester in the last three months?" beat every setup. On the 39 plain questions, Haiku with checks still averaged 1.5 fewer correct than uncached Sonnet.
+- **Prompt caching cut Sonnet's cost about 4×,** with scores inside run-to-run noise. The checks then let a model costing about 1/14 as much outscore it on this test.
+- **Not fixed:** "How many homes were sold in Manchester in the last three months?" beat every setup. On the 39 original questions, Haiku with checks still averages about 1 fewer correct than Sonnet.
 - **The test itself had bugs:** 5 errors in my questions and keys, two of them because "London" means both a town and a county. Each correction is logged in `answer_key.json` with its SQL. It's a reminder that evals need evals.
 
 ## What I'd build next as the PM
@@ -40,7 +40,7 @@ Haiku without checks ran without prompt caching; the other three setups used it,
 2. **Eval sets from real questions,** in Langfuse, with the failure types above as tags. Every new context rule ships only if the eval doesn't regress.
 3. **A cost-and-accuracy view per workspace:** cached Sonnet versus Haiku plus checks, decided by measurement, not by default.
 
-This is a small, independent test: 45 questions, 2 runs per setup, one dataset. It says nothing about ClickHouse's internal setup or costs. Several findings sit close to things ClickHouse has published (see README, "Related ClickHouse work").
+This is a small, independent test: 54 questions, 3 fresh runs per setup, one dataset, 15 held-out questions. It says nothing about ClickHouse's internal setup or costs. Several findings sit close to things ClickHouse has published (see README, "Related ClickHouse work").
 
 ---
 Built with Claude Code. Public data only. Contains HM Land Registry data © Crown copyright and database right 2026, licensed under the Open Government Licence v3.0.

@@ -1,0 +1,75 @@
+{
+  "groups": {
+    "Haiku + checks": {
+      "original 39": [
+        35,
+        35,
+        35
+      ],
+      "held-out set 1 (6 traps)": [
+        5,
+        5,
+        5
+      ],
+      "held-out set 2 traps (6)": [
+        6,
+        6,
+        6
+      ],
+      "held-out set 2 controls (3)": [
+        3,
+        3,
+        3
+      ]
+    },
+    "Sonnet cached, no checks": {
+      "original 39": [
+        36,
+        37,
+        36
+      ],
+      "held-out set 1 (6 traps)": [
+        2,
+        3,
+        3
+      ],
+      "held-out set 2 traps (6)": [
+        2,
+        2,
+        2
+      ],
+      "held-out set 2 controls (3)": [
+        3,
+        3,
+        3
+      ]
+    },
+    "Haiku, no checks": {
+      "original 39": [
+        33,
+        35,
+        33
+      ],
+      "held-out set 1 (6 traps)": [
+        2,
+        3,
+        1
+      ],
+      "held-out set 2 traps (6)": [
+        0,
+        1,
+        0
+      ],
+      "held-out set 2 controls (3)": [
+        2,
+        3,
+        2
+      ]
+    }
+  },
+  "costs": {
+    "Haiku + checks": 0.0009004938271604938,
+    "Sonnet cached, no checks": 0.012529876543209877,
+    "Haiku, no checks": 0.0008612345679012346
+  }
+}

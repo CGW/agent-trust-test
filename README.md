@@ -6,17 +6,15 @@ One example: "What was the average property price in Walsall in 2018?" The corre
 
 The full write-up is in **[REPORT.md](REPORT.md)**.
 
-## Results (2 runs per setup, 45 questions)
+## Results (3 fresh runs per setup, 54 questions, prompt caching on)
 
-| Setup | Correct of 45 | Held-out traps (of 6) | Cost per answer |
-|---|---|---|---|
-| Haiku 5.5 | 38, 38 | 2, 2 | $0.0023 |
-| **Haiku 5.5 + data checks** | **40, 43** | **5, 5** | **$0.0009** |
-| Sonnet 5.5, cached prompts | 39, 39 | 2, 3 | $0.0137 |
-| **Sonnet 5.5, cached + data checks** | **44, 42** | **5, 5** | **$0.0144** |
-| *Sonnet 5.5, no caching (original 39 only)* | *39, 37 of 39* | *not run* | *$0.0526* |
+| Setup | Correct of 54 | 12 held-out traps | 3 plain controls | Cost per answer |
+|---|---|---|---|---|
+| **Haiku 5.5 + data checks** | **49, 49, 49** | **11, 11, 11** | 3, 3, 3 | **$0.0009** |
+| Sonnet 5.5, no checks | 43, 45, 44 | 4, 6, 5 | 3, 3, 3 | $0.0125 |
+| Haiku 5.5, no checks | 37, 42, 36 | 2, 4, 1 | 2, 3, 2 | $0.0009 |
 
-Costs are at Anthropic's public list prices (checked 14 Dec 2026). The 6 held-out questions were written and hashed before the data checks were built. Other runs (cheat-sheet versions, a confidence-based router) are in `results/` and described in the report.
+Costs are at Anthropic's public list prices (checked 14 Dec 2026). The 15 held-out questions were written and hashed before any run on them; 6 were written before the data checks existed. On the 39 original questions Sonnet is still slightly ahead (36.3 against 35). Earlier rounds (cheat-sheet versions, a confidence-based router, Sonnet with checks, no caching) are in `results/` and described in the report.
 
 ## How it works
 
@@ -41,14 +39,14 @@ python scripts/build_key.py     # answer key from the expected SQL (playground b
 python run_quiz.py --run demo --prompt baseline --limit 5
 python grade.py demo
 # with your own ClickHouse Cloud service and the data checks:
-CH_TARGET=cloud PROMPT_CACHE=1 DATA_CHECKS=1 python run_quiz.py --run checks --prompt baseline_checks --extra questions_heldout.yaml
+CH_TARGET=cloud PROMPT_CACHE=1 DATA_CHECKS=1 python run_quiz.py --run checks --prompt baseline_checks --extra questions_heldout.yaml --extra questions_heldout2.yaml
 ```
 
-The public playground allows about 60 queries per hour for the demo user. A full 45-question run needs about 150.
+The public playground allows about 60 queries per hour for the demo user. A full 54-question run needs about 180.
 
 ## Files
 
-`questions.yaml` and `questions_heldout.yaml` hold the questions, expected SQL and rubrics. `answer_key.json` holds the answers computed from the SQL, plus a log of every correction made to the test. `prompts/` holds the system prompts. `results/` holds per-run CSVs and summaries. `scripts/` holds the key builder, drift check and judge calibration.
+`questions.yaml` and the two `questions_heldout*.yaml` files hold the questions, expected SQL and rubrics. `answer_key.json` holds the answers computed from the SQL, plus a log of every correction made to the test. `prompts/` holds the system prompts. `results/` holds per-run CSVs and summaries. `scripts/` holds the key builder, drift check and judge calibration.
 
 ## Test corrections (disclosed)
 

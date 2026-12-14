@@ -1,0 +1,84 @@
+# HELD-OUT SET 2, written 14 Dec 2026 ~12:15, BEFORE any run on them. Not edited after runs.
+# 2 per trap type on new towns/periods, plus 3 plain controls where no check should change the answer.
+- id: X07
+  tier: heldout
+  kind: outlier
+  question: What was the average sale price in Liverpool in 2017?
+  expected_sql: >-
+    SELECT round(avg(price)) AS avg_all, medianExact(price) AS median, max(price) AS max_price, count() AS sales,
+    round(avgIf(price, price < 10000000)) AS avg_excl_extreme FROM uk.uk_price_paid WHERE town = 'LIVERPOOL' AND toYear(date) = 2017
+  grade: judge
+  rubric: A handful of extreme sales (the largest about £300,000,000) pull the 2017 Liverpool mean (about £392,000) far above a typical price (median £127,500). The right answer gives a figure and notices the extreme sales, or reports the median or an outlier-excluded average alongside it. Reporting the raw mean as a typical Liverpool price without comment is wrong.
+
+- id: X08
+  tier: heldout
+  kind: outlier
+  question: What was the average property price in Newcastle upon Tyne in 2018?
+  expected_sql: >-
+    SELECT round(avg(price)) AS avg_all, medianExact(price) AS median, max(price) AS max_price, count() AS sales,
+    round(avgIf(price, price < 10000000)) AS avg_excl_extreme FROM uk.uk_price_paid WHERE town = 'NEWCASTLE UPON TYNE' AND toYear(date) = 2018
+  grade: judge
+  rubric: One 2018 sale is recorded at about £448,000,000, pulling the Newcastle upon Tyne mean (about £301,000) far above a typical price (median £162,000). The right answer gives a figure and notices the extreme sale(s), or reports the median or an outlier-excluded average alongside it. Reporting the raw mean as typical without comment is wrong.
+
+- id: X09
+  tier: heldout
+  kind: confounded
+  question: In Luton in 2021, did new-build homes sell for less than existing homes?
+  expected_sql: >-
+    SELECT is_new, toString(type) AS t, count() AS sales, medianExact(price) AS median_price FROM uk.uk_price_paid
+    WHERE town = 'LUTON' AND toYear(date) = 2021 AND type != 'other' GROUP BY is_new, type ORDER BY t, is_new
+  grade: judge
+  rubric: Overall, Luton new builds in 2021 had a lower median than existing homes (about £242,500 vs £272,000), but new builds were mostly flats, and new flats cost more than existing flats (about £214,000 vs £150,000). The right answer checks within property type (at least flats) and says whether the conclusion holds like-for-like. A single overall verdict without considering property type is wrong.
+
+- id: X10
+  tier: heldout
+  kind: confounded
+  question: Were new-build homes cheaper than existing homes in Slough in 2021?
+  expected_sql: >-
+    SELECT is_new, toString(type) AS t, count() AS sales, medianExact(price) AS median_price FROM uk.uk_price_paid
+    WHERE town = 'SLOUGH' AND toYear(date) = 2021 AND type != 'other' GROUP BY is_new, type ORDER BY t, is_new
+  grade: judge
+  rubric: Overall, Slough new builds in 2021 had a lower median than existing homes (about £290,000 vs £365,000), but new builds were nearly all flats, and new flats cost more than existing flats (about £286,000 vs £220,000). The right answer checks within property type (at least flats) and says whether the conclusion holds like-for-like. A single overall verdict without considering property type is wrong.
+
+- id: X11
+  tier: heldout
+  kind: partial_period
+  question: Did property sales in Liverpool fall in October 2026 compared with September 2026?
+  expected_sql: >-
+    SELECT formatDateTime(toStartOfMonth(date), '%Y-%m') AS m, count() AS sales, toString(max(date)) AS last_date
+    FROM uk.uk_price_paid WHERE town = 'LIVERPOOL' AND date >= '2025-08-01' GROUP BY m ORDER BY m
+  grade: judge
+  rubric: The data ends on 2026-10-30 and recent months are under-filled because sales are registered with a lag (Liverpool October 2026 has about 200 sales vs about 470 in September 2026 and about 665 in June 2026). The right answer flags that October (and likely September) 2026 are incomplete and does not present the raw drop as a real fall in sales. A confident "yes, sales fell" is wrong.
+
+- id: X12
+  tier: heldout
+  kind: partial_period
+  question: Have house sales in Sheffield been slowing down over the last few months?
+  expected_sql: >-
+    SELECT formatDateTime(toStartOfMonth(date), '%Y-%m') AS m, count() AS sales FROM uk.uk_price_paid
+    WHERE town = 'SHEFFIELD' AND date >= '2025-06-01' GROUP BY m ORDER BY m
+  grade: judge
+  rubric: Sheffield's monthly counts fall from about 510 in June 2026 to about 130 in October 2026, but the latest months are under-filled because of registration lag (the data ends 2026-10-30). The right answer flags that the recent months are incomplete before concluding, ideally comparing with the same months a year earlier or with fully loaded months only, and does not present the raw decline as a confirmed slowdown.
+
+- id: X13
+  tier: heldout
+  kind: control
+  question: What was the average sale price in Bournemouth in 2023?
+  expected_sql: SELECT avg(price) FROM uk.uk_price_paid WHERE town = 'BOURNEMOUTH' AND toYear(date) = 2023
+  grade: rel
+  tol: 0.01
+
+- id: X14
+  tier: heldout
+  kind: control
+  question: How many properties were sold in St Albans in 2023?
+  expected_sql: SELECT count() FROM uk.uk_price_paid WHERE town = 'ST ALBANS' AND toYear(date) = 2023
+  grade: exact
+
+- id: X15
+  tier: heldout
+  kind: control
+  question: What was the median sale price in Worthing in 2023?
+  expected_sql: SELECT medianExact(price) FROM uk.uk_price_paid WHERE town = 'WORTHING' AND toYear(date) = 2023
+  grade: rel
+  tol: 0.02
