@@ -46,16 +46,16 @@ p{margin:0 0 12px;max-width:68ch}a{color:var(--blue)}
     <h1>Three automatic data checks let a cheap AI model out-answer an expensive one</h1>
     <p class="lede">A Claude agent answered 54 plain-English questions about 31.8 million UK house sales through ClickHouse's open-source MCP server. Every answer was graded against a SQL answer key. With three small checks on the data it queried, Haiku 5.5 beat Sonnet 5.5, in every run, at about a fourteenth of the cost.</p>
     <div class="figs">
-      <div><div class="fig" id="f1"></div><div class="cap">correct of 54, Haiku + checks vs Sonnet (3-run average)</div></div>
+      <div><div class="fig" id="f1"></div><div class="cap">correct of 54, Test 2 vs Original Sonnet (3-run average)</div></div>
       <div><div class="fig" id="f2"></div><div class="cap">correct on 12 held-out trap questions, every run</div></div>
-      <div><div class="fig" id="f3"></div><div class="cap">cost per answer, Haiku + checks vs Sonnet</div></div>
+      <div><div class="fig" id="f3"></div><div class="cap">cost per answer, Test 2 vs Original Sonnet</div></div>
     </div>
-    <p class="cap">Held-out questions were written and hashed before any run on them. 3 fresh runs per setup. Costs at Anthropic's public list prices.</p>
+    <p class="cap"><b>Original Sonnet</b>: Sonnet 5.5, no checks · <b>Test 1</b>: Haiku 5.5, no checks · <b>Test 2</b>: Haiku 5.5 + data checks. Held-out questions were written and hashed before any run on them. 3 fresh runs per setup; all with prompt caching. Costs at Anthropic's public list prices.</p>
   </div>
   <figure class="chartcard" style="margin:0">
     <h3>Cost against accuracy, every run</h3>
-    <p class="cap" style="margin:0">Each dot is one full run of 54 questions. Up is more correct; left is cheaper (log scale).</p>
-    <svg id="scatter" role="img" aria-label="Scatter of nine runs: Haiku with checks at 49 of 54 for about $0.0009, Sonnet at 43 to 45 for about $0.0125, Haiku without checks at 36 to 42 for about $0.0009."></svg>
+    <p class="cap" style="margin:0">Each dot is one full run of 54 questions; the shaded box holds a setup's 3 runs. Up is more correct, left is cheaper (log scale). Test 2's three runs all scored 49; they are spread slightly so each shows.</p>
+    <svg id="scatter" role="img" aria-label="Scatter of nine runs: Test 2 (Haiku with checks) at 49 of 54 for about $0.0009, Original Sonnet at 43 to 45 for about $0.0125, Test 1 (Haiku without checks) at 36 to 42 for about $0.0009."></svg>
   </figure>
 </div></header>
 <div class="tip" id="tip"></div>
@@ -92,7 +92,7 @@ tr.grp td{font-weight:600;padding-top:18px;color:var(--ink);border-bottom:2px so
     <p class="cap">One question, "Manchester, last three months", beat every setup.</p>
   </div>
   <div class="scroll"><table id="held" aria-label="Held-out questions, correct runs out of 3 per setup">
-    <thead><tr><th>Held-out question</th><th>Haiku + checks</th><th>Sonnet</th><th>Haiku</th></tr></thead><tbody></tbody>
+    <thead><tr><th>Held-out question</th><th>Test 2<br><span class="num" style="margin:0">Haiku + checks</span></th><th>Original Sonnet</th><th>Test 1<br><span class="num" style="margin:0">Haiku</span></th></tr></thead><tbody></tbody>
   </table></div>
 </div></section>
 
@@ -225,7 +225,7 @@ footer{border-top:1px solid var(--rule)}
 <script>
 {
 const $=s=>document.querySelector(s), D=window.D;
-const C={hk:'var(--blue)',sc:'var(--sonnet)',hn:'var(--haiku)'}, N={hk:'Haiku + checks',sc:'Sonnet',hn:'Haiku'};
+const C={hk:'var(--blue)',sc:'var(--sonnet)',hn:'var(--haiku)'}, N={hk:'Test 2',sc:'Original Sonnet',hn:'Test 1'}, DESC={hk:'Haiku 5.5 + data checks',sc:'Sonnet 5.5, no checks',hn:'Haiku 5.5, no checks'};
 const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const r=D.runs, f1=avg(r.hk.map(x=>x.correct)), s1=avg(r.sc.map(x=>x.correct));
 const ck=avg(r.hk.map(x=>x.cost)), cs=avg(r.sc.map(x=>x.cost));
@@ -241,19 +241,28 @@ const hide=()=>tip.style.opacity=0;
 const svg=$('#scatter');
 const draw=()=>{
   const W=svg.clientWidth,H=svg.clientHeight,m={l:44,r:14,t:16,b:40};
-  const lx=v=>Math.log10(v), x0=lx(0.0005),x1=lx(0.045);
-  const X=v=>m.l+(lx(v)-x0)/(x1-x0)*(W-m.l-m.r), Y=v=>m.t+(1-(v-32)/(51-32))*(H-m.t-m.b);
+  const lx=v=>Math.log10(v), x0=lx(0.00035),x1=lx(0.045);
+  const X=v=>m.l+(lx(v)-x0)/(x1-x0)*(W-m.l-m.r), Y=v=>m.t+(1-(v-33)/(52-33))*(H-m.t-m.b);
   let g='';
   for(const t of [35,40,45,50]) g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${Y(t)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${t}</text>`;
   for(const t of [0.001,0.003,0.01,0.03]) g+=`<text x="${X(t)}" y="${H-m.b+18}" text-anchor="middle" font-size="12" fill="var(--muted)">$${t}</text>`;
   g+=`<text x="${(W+m.l)/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--muted)">cost per answer</text>`;
   g+=`<text x="${m.l-8}" y="${m.t-4}" text-anchor="end" font-size="12" fill="var(--muted)">of 54</text>`;
-  const lab={hk:'Haiku + checks',sc:'Sonnet',hn:'Haiku, no checks'};
   for(const k of ['hn','sc','hk']){
-    for(const p of r[k]) g+=`<circle data-t="${N[k]} · run ${p.run}: ${p.correct} of 54 · $${p.cost.toFixed(4)}/answer" cx="${X(p.cost)}" cy="${Y(p.correct)}" r="${k==='hk'?7:6}" fill="${C[k]}" stroke="var(--card)" stroke-width="2"/>`;
-    const cx=X(avg(r[k].map(p=>p.cost))), cy=Y(Math.max(...r[k].map(p=>p.correct)));
- const anchor=k==='sc'?'end':'start', dx=k==='sc'?-12:16, dy=k==='hk'?5:-10, lx2=k==='hk'?X(Math.max(...r[k].map(p=>p.cost))):cx;
-    g+=`<text x="${lx2+dx}" y="${cy+dy}" text-anchor="${anchor}" font-size="14" font-weight="${k==='hk'?700:500}" fill="var(--ink)">${lab[k]}</text>`;
+    const pts=r[k].map((p,i)=>({...p,i}));
+    const seen={}; for(const p of pts){const key=p.correct; seen[key]=(seen[key]||0)+1; p.dy=(seen[key]-1)*0;}
+    const same=pts.filter(p=>pts.filter(q=>q.correct===p.correct).length>1);
+    same.forEach((p,j)=>p.dy=(j-(same.length-1)/2)*9);
+    const xs=pts.map(p=>X(p.cost)), ys=pts.map(p=>Y(p.correct)+p.dy);
+    const x0b=Math.min(...xs)-18,x1b=Math.max(...xs)+18,y0b=Math.min(...ys)-18,y1b=Math.max(...ys)+18;
+    g+=`<rect x="${x0b}" y="${y0b}" width="${x1b-x0b}" height="${y1b-y0b}" rx="18" fill="${C[k]}" fill-opacity=".13" stroke="${C[k]}" stroke-opacity=".45" stroke-width="1"/>`;
+    for(const p of pts) g+=`<circle data-t="${N[k]} (${DESC[k]}) · run ${p.i+1}: ${p.correct} of 54 · $${p.cost.toFixed(4)} per answer" cx="${X(p.cost)}" cy="${Y(p.correct)+p.dy}" r="8" fill="${C[k]}" stroke="var(--card)" stroke-width="2"/>`;
+    const a=avg(pts.map(p=>p.correct));
+    const sm=W<560, left=k==='sc';
+    const tx=sm?(left?x1b:x1b+8):(left?x0b-10:x1b+10), anchor=left?'end':'start';
+    const ty=sm?(left?y1b+20:(k==='hn'?y1b-8:(y0b+y1b)/2+5)):(y0b+y1b)/2-6;
+    g+=`<text x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="${sm?14:15}" font-weight="700" fill="var(--ink)">${N[k]}${sm?` · ${a.toFixed(0)}`:''}</text>`;
+    if(!sm) g+=`<text x="${tx}" y="${ty+17}" text-anchor="${anchor}" font-size="12.5" fill="var(--muted)">${DESC[k]} · avg ${a.toFixed(0)}</text>`;
   }
   svg.innerHTML=g;
   svg.querySelectorAll('circle').forEach(c=>{c.addEventListener('pointermove',e=>show(e,c.dataset.t));c.addEventListener('pointerleave',hide)});
@@ -273,9 +282,9 @@ for(const kd of Object.keys(kinds)){
 $('#held tbody').innerHTML=rows;
 
 const bars=(el,items,max,fmt)=>{$(el).innerHTML=items.map(([l,v,c])=>`<div class="bar"><span>${l}</span><span class="t"><b style="width:${(v/max*100).toFixed(1)}%;--c:${c}"></b></span><span class="v">${fmt(v)}</span></div>`).join('')};
-bars('#origbars',[['Sonnet',avg(tr.sc.orig),C.sc],['Haiku + checks',avg(tr.hk.orig),C.hk],['Haiku',avg(tr.hn.orig),C.hn]],39,v=>v.toFixed(1));
+bars('#origbars',[['Original Sonnet',avg(tr.sc.orig),C.sc],['Test 2',avg(tr.hk.orig),C.hk],['Test 1',avg(tr.hn.orig),C.hn]],39,v=>v.toFixed(1));
 bars('#routerbars',D.router.map((v,i)=>[`Run ${i+1}`,v,i===0?C.hk:C.sc]),39,v=>`${v}/39`);
-bars('#costbars',[['Sonnet, no caching',D.caching.uncached_cost,C.sc],['Sonnet, cached',cs,C.sc],['Haiku + checks',ck,C.hk]],D.caching.uncached_cost,v=>`$${v.toFixed(4)}`);
+bars('#costbars',[['Sonnet, no caching',D.caching.uncached_cost,C.sc],['Original Sonnet (cached)',cs,C.sc],['Test 2',ck,C.hk]],D.caching.uncached_cost,v=>`$${v.toFixed(4)}`);
 }
 </script>
 </body>
