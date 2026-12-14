@@ -229,7 +229,7 @@ tr.grp td{font-weight:600;padding-top:18px;color:var(--ink);border-bottom:2px so
 <section class="band" id="cost"><div class="wrap two">
   <div>
     <h2>Caching cut Sonnet's cost about 4×; Haiku with checks is about 14× cheaper again</h2>
-    <p>Caching lets the API re-read the parts of a conversation it has already seen at a fraction of the price. It doesn't change what the model is asked, so the score changes were within run-to-run noise. Switching to Haiku with checks was the bigger step, and it was more accurate on this test.</p>
+    <p>Caching lets the API re-read the parts of a conversation it has already seen at a fraction of the price. It doesn't change what the model is asked, so the score changes were within run-to-run noise. Switching to Haiku with checks was the bigger step: it matched Sonnet on ordinary questions and beat it on the traps.</p>
     <p class="cap">Costs at Anthropic's public list prices, per answer. They say nothing about any company's real bill. Uncached Sonnet was only run on the 39 original questions, where it scored about the same as cached Sonnet.</p>
   </div>
   <div class="bars" id="costbars" aria-label="Cost per answer by setup"></div>
