@@ -70,14 +70,14 @@ main{min-width:0}
     <a href="#failures" data-s="failures">Three misleading answers</a>
     <a href="#tried" data-s="tried">What didn't work</a>
     <a href="#cost" data-s="cost">Cost</a>
-    <a href="#quality" data-s="quality">Test quality</a>
+    <a href="#quality" data-s="quality">Why trust it</a>
     <a href="#method" data-s="method">Method and limits</a>
     <a href="#next" data-s="next">Next</a>
   </nav></aside>
   <main>
 <header class="band" id="summary"><div class="wrap top">
   <div>
-    <p class="lab">An independent test on public data · 14 December 2026</p>
+    <p class="lab">An independent test of Claude data agents on ClickHouse, using public UK house-price data · 14 December 2026</p>
     <h1>Sonnet missed mix and freshness traps. Row-level checks caught most of them.</h1>
     <ol class="pts">
       <li>Sonnet seemed to miss the same judgment calls, run after run: property-mix and partial-month questions.</li>
@@ -178,7 +178,8 @@ tr.grp td{font-weight:600;padding-top:18px;color:var(--ink);border-bottom:2px so
 .ans.yes{background:light-dark(rgba(31,53,199,.08),rgba(140,155,255,.14))}.ans.yes b{color:var(--blue)}
 .ans span{color:var(--muted);font-size:13px}
 .sowhat{font:600 15px/1.4 "Bricolage Grotesque",system-ui,sans-serif;border-top:1px solid var(--rule);padding-top:10px;margin-top:auto}
-@media(max-width:900px){.fails{grid-template-columns:minmax(0,1fr)}}
+#quality .fails{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.fails,#quality .fails{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="failures"><div class="wrap">
   <h2>Three answers that looked right and misled</h2>
@@ -240,12 +241,33 @@ tr.grp td{font-weight:600;padding-top:18px;color:var(--ink);border-bottom:2px so
 @media(max-width:860px){.q4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band" id="quality" style="background:var(--card)"><div class="wrap">
-  <h2>The test needed testing too</h2>
-  <div class="q4">
-    <div><div class="fig">5</div><p class="cap">errors in my own questions and keys, all found by the agent being right; two came from "London" meaning a town and a county. Each fix is logged with its SQL.</p></div>
-    <div><div class="fig">8/8</div><p class="cap">deliberately wrong answers failed by the judge in a calibration check, after it once graded the same answer two ways.</p></div>
-    <div><div class="fig">3</div><p class="cap">judge votes per free-text answer, majority wins. ClickHouse's own benchmark uses a 3-model jury.</p></div>
-    <div><div class="fig">15</div><p class="cap">held-out questions, hashed before any run on them, so the checks couldn't be tuned to them.</p></div>
+  <h2>Why the 91% can be trusted</h2>
+  <p>A test like this can flatter the result in four ways. Each one was checked, and none explains the gap.</p>
+  <div class="fails">
+    <article class="fail" style="background:var(--bg)">
+      <h3>Wrong answer keys</h3>
+      <div class="ans no"><b>The risk</b>My own key was wrong, so a right answer was marked as a miss.</div>
+      <div class="ans yes"><b>What I did</b>Re-checked every key the agent disagreed with. Five were mine to fix; two came from "London" meaning a town or a county. Each fix is logged with its SQL. <span>Fixes applied to every setup alike.</span></div>
+      <p class="sowhat">So what: misses are the agent's, not the test's.</p>
+    </article>
+    <article class="fail" style="background:var(--bg)">
+      <h3>An unreliable judge</h3>
+      <div class="ans no"><b>The risk</b>The AI judge graded the same written answer two different ways on two runs.</div>
+      <div class="ans yes"><b>What I did</b>Three judge votes per answer, majority wins. Then a calibration check. <span>It failed 8 of 8 deliberately wrong answers.</span></div>
+      <p class="sowhat">So what: a score doesn't move because the judge had a bad run.</p>
+    </article>
+    <article class="fail" style="background:var(--bg)">
+      <h3>Checks tuned to the test</h3>
+      <div class="ans no"><b>The risk</b>The checks were written after seeing the questions, so they only work on those.</div>
+      <div class="ans yes"><b>What I did</b>Wrote 15 new questions and locked them (hashed) before any run on them. <span>The checks still caught 11 of 12 traps.</span></div>
+      <p class="sowhat">So what: the gain holds on questions the checks never saw.</p>
+    </article>
+    <article class="fail" style="background:var(--bg)">
+      <h3>A lucky run</h3>
+      <div class="ans no"><b>The risk</b>One good run looks like a result. (An early router scored 38 of 39, then 35.)</div>
+      <div class="ans yes"><b>What I did</b>Ran every final setup 3 times. <span>Haiku with checks scored 49 of 54 all three times.</span></div>
+      <p class="sowhat">So what: the 91% is a repeat result, not a best case.</p>
+    </article>
   </div>
 </div></section>
 
