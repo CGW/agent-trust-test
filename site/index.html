@@ -80,8 +80,8 @@ main{min-width:0}
     <p class="lab">An independent test of Claude data agents on ClickHouse, using public UK house-price data · 14 December 2026</p>
     <h1>Specific row-level checks caught traps that Sonnet missed.</h1>
     <ol class="pts">
-      <li>Sonnet seemed to miss the same judgment calls, run after run: property-mix and partial-month questions.</li>
-      <li>Three specific data checks, run on the rows the agent queried, fixed most of the misses.</li>
+      <li>Sonnet seemed to miss the same mix and freshness judgment calls, run after run: property-mix and partial-month questions.</li>
+      <li>Three specific data checks (for one-off extreme prices, a recent month that isn't fully recorded yet, and a different mix of property types), run on the rows the agent queried, fixed most of the misses.</li>
       <li>These checks let Haiku outperform Sonnet (91% against 81% correct) for 93% less cost.</li>
     </ol>
   </div>
