@@ -288,11 +288,12 @@ ul{margin:0 0 12px;padding-left:20px;max-width:68ch}li{margin-bottom:6px}
   <div>
     <h2>Method</h2>
     <ul>
-      <li><b>Data:</b> HM Land Registry Price Paid, 31.8M sales from 1995 to October 2026, in <code>uk.uk_price_paid</code>. Early runs used ClickHouse's public playground; repeated runs used a ClickHouse Cloud trial with the same snapshot (all 39 checked answers matched).</li>
+      <li><b>Data:</b> <a href="https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads">HM Land Registry Price Paid</a>, 31.8M sales from 1995 to October 2026, in <code>uk.uk_price_paid</code>. Early runs used ClickHouse's <a href="https://sql.clickhouse.com">public playground</a>; repeated runs used a ClickHouse Cloud trial with the same snapshot (all 39 checked answers matched).</li>
       <li><b>Why these two models:</b> <a href="https://clickhouse.com/blog/clickhouse-agents-beta">ClickHouse Agents ships with Claude Sonnet and Haiku as its default models</a>, so they are the two a product team would choose between. Versions and any routing ClickHouse uses are not public; this test used Sonnet 5.5 and Haiku 5.5.</li>
       <li><b>Agent:</b> Claude Sonnet 5.5 or Haiku 5.5 calling the open-source <code>mcp-clickhouse</code> server (read-only): list databases, list tables, run query.</li>
       <li><b>Questions:</b> 10 easy, 10 medium, 10 tricky, 9 hard, plus 15 held-out (12 traps, 3 controls). Answers come from SQL, never typed by hand.</li>
       <li><b>Code:</b> everything needed to rerun the test, including the questions, SQL answer key, checks, grader and per-run results, is at <a href="https://github.com/CGW/agent-trust-test">github.com/CGW/agent-trust-test</a>. Bring your own Anthropic key; the public ClickHouse playground works with no account.</li>
+      <li><b>Tools:</b> Anthropic API (Claude Sonnet 5.5 and Haiku 5.5, prompt caching on), <a href="https://github.com/ClickHouse/mcp-clickhouse">mcp-clickhouse</a> 0.10.0, ClickHouse public playground and a ClickHouse Cloud trial, <a href="https://langfuse.com">Langfuse</a> (every answer traced with its queries, tokens and cost), Python.</li>
       <li><b>Grading:</b> numbers compared in code with tolerances; free text judged by Claude Haiku, 3 votes, rubric per question.</li>
     </ul>
   </div>
