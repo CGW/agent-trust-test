@@ -29,7 +29,8 @@ p{margin:0 0 12px;max-width:68ch}a{color:var(--blue)}
 
 <style>
 .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
-.lede{font-size:19px}
+.lede{font-size:17px;color:var(--muted)}
+.pts{margin:0 0 14px;padding-left:22px;font-size:19px;max-width:60ch}.pts li{margin-bottom:6px;padding-left:4px}.pts li::marker{font:800 17px "Bricolage Grotesque",system-ui,sans-serif;color:var(--blue)}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 8px}
 .figs>div{border-top:2px solid var(--ink);padding-top:8px}
 .fig{font-size:clamp(28px,3vw,40px);font-weight:800;line-height:1;margin-bottom:6px}
@@ -43,8 +44,13 @@ p{margin:0 0 12px;max-width:68ch}a{color:var(--blue)}
 <header class="band"><div class="wrap top">
   <div>
     <p class="lab">An independent test on public data · 14 December 2026</p>
-    <h1>Three automatic data checks let a cheap AI model out-answer an expensive one</h1>
-    <p class="lede">A Claude agent answered 54 plain-English questions about 31.8 million UK house sales through ClickHouse's open-source MCP server. Every answer was graded against a SQL answer key. With three small checks on the data it queried, Haiku 5.5 beat Sonnet 5.5, in every run, at about a fourteenth of the cost.</p>
+    <h1>Sonnet missed the same judgment calls. Specific data checks fixed most of them.</h1>
+    <ol class="pts">
+      <li>Sonnet seemed to miss the same judgment calls, run after run: property-mix and partial-month questions.</li>
+      <li>Three specific data checks, run on the rows the agent queried, fixed most of the misses.</li>
+      <li>These checks let Haiku outperform Sonnet (91% against 81% correct) for 93% less cost.</li>
+    </ol>
+    <p class="lede">A Claude agent answered 54 plain-English questions about 31.8 million UK house sales through ClickHouse's open-source MCP server, graded against a SQL answer key.</p>
     <div class="figs">
       <div><div class="fig" id="f1"></div><div class="cap">correct of 54, Test 2 vs Original Sonnet (3-run average)</div></div>
       <div><div class="fig" id="f2"></div><div class="cap">correct on 12 held-out trap questions, every run</div></div>
