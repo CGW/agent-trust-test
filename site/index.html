@@ -67,7 +67,7 @@ main{min-width:0}
     <a href="#results" data-s="results">The results</a>
     <a href="#traps" data-s="traps">Trap questions</a>
     <a href="#checks" data-s="checks">The checks</a>
-    <a href="#failures" data-s="failures">Three failures</a>
+    <a href="#failures" data-s="failures">Three misleading answers</a>
     <a href="#tried" data-s="tried">What didn't work</a>
     <a href="#cost" data-s="cost">Cost</a>
     <a href="#quality" data-s="quality">Test quality</a>
@@ -147,7 +147,7 @@ tr.grp td{font-weight:600;padding-top:18px;color:var(--ink);border-bottom:2px so
 
 <style>
 .bars{display:grid;gap:10px;margin-top:6px}
-.bar{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr) 64px;gap:10px;align-items:center;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:15px}
+.bar{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr) 64px;gap:10px;align-items:center;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:15px}
 .bar .t{height:14px;background:var(--rule);border-radius:0 4px 4px 0;position:relative}
 .bar .t b{position:absolute;inset:0 auto 0 0;background:var(--c);border-radius:0 4px 4px 0}
 .bar .v{text-align:right;font-variant-numeric:tabular-nums}
@@ -169,17 +169,42 @@ tr.grp td{font-weight:600;padding-top:18px;color:var(--ink);border-bottom:2px so
 </div></section>
 
 <style>
-.fails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin-top:8px}
-.fails .big{font:800 30px/1.05 "Bricolage Grotesque",system-ui,sans-serif;margin:6px 0}
-.fails .big s{color:var(--muted);font-weight:600;text-decoration-thickness:2px}
-@media(max-width:860px){.fails{grid-template-columns:minmax(0,1fr)}}
+.fails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
+.fail{background:var(--card);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.fail .ask{font-style:italic;color:var(--muted)}
+.ans{border-radius:10px;padding:10px 12px;font:15px/1.4 "Bricolage Grotesque",system-ui,sans-serif}
+.ans b{display:block;font-size:13px;font-weight:600;margin-bottom:2px}
+.ans.no{background:light-dark(#f6e7e1,#2d1f1a)}.ans.no b{color:var(--warn)}
+.ans.yes{background:light-dark(rgba(31,53,199,.08),rgba(140,155,255,.14))}.ans.yes b{color:var(--blue)}
+.ans span{color:var(--muted);font-size:13px}
+.sowhat{font:600 15px/1.4 "Bricolage Grotesque",system-ui,sans-serif;border-top:1px solid var(--rule);padding-top:10px;margin-top:auto}
+@media(max-width:900px){.fails{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="failures"><div class="wrap">
-  <h2>Three real failures, from the agent's own answers</h2>
+  <h2>Three answers that looked right and misled</h2>
+  <p>Each one is a real answer from the agent. None of them looks wrong to the person asking, which is the trust problem.</p>
   <div class="fails">
-    <div><h3>An outlier treated as typical</h3><div class="big">£657k <s>typical</s></div><p>Haiku, asked for the average price in Ashford in 2021, gave the mean with no caveat. The median was £325k; one sale was recorded at £900M. With the checks on, it reports the mean and flags the outlier.</p></div>
-    <div><h3>A mix effect read as a price gap</h3><div class="big">£367.5k vs £405k</div><p>"Were new builds in Watford cheaper in 2022?" Without checks, Haiku compared all new builds with all existing homes and said yes. With checks, it compared flats with flats: new £372.5k against existing £270k. New builds cost more; nearly all were flats.</p></div>
-    <div><h3>Context that made it worse</h3><div class="big">36 → 32 of 39</div><p>A hand-written data dictionary fixed the outlier trap but made Haiku narrow simple questions. It counted one Manchester district (6,456 sales) instead of the town (14,477). A revised version recovered it. Only the eval showed this.</p></div>
+    <article class="fail">
+      <h3>An outlier treated as typical</h3>
+      <p class="ask">"What was the average property price in Ashford in 2021?"</p>
+      <div class="ans no"><b>Without checks</b>£657k, with no caveat. <span>Misleading in 6 of 6 runs.</span></div>
+      <div class="ans yes"><b>With checks</b>£657k, but one £900M sale inflates it; a typical home sold for £305k. <span>Right in 5 of 5 runs.</span></div>
+      <p class="sowhat">So what: a correct number can still mislead. The check caught it; the model didn't.</p>
+    </article>
+    <article class="fail">
+      <h3>A mix effect read as a price gap</h3>
+      <p class="ask">"In Watford in 2022, were new-build homes cheaper than existing homes?"</p>
+      <div class="ans no"><b>Without checks</b>Yes: £367.5k against £405k. <span>Wrong in 4 of 5 runs.</span></div>
+      <div class="ans yes"><b>With checks</b>No. Nearly all new builds were flats; flat for flat, new cost more (£372.5k against £270k). <span>Right in 5 of 5 runs.</span></div>
+      <p class="sowhat">So what: the model answered literally. The check made it compare like with like.</p>
+    </article>
+    <article class="fail">
+      <h3>Extra context that made it worse</h3>
+      <p class="ask">"How many properties were sold in Manchester in 2023?"</p>
+      <div class="ans no"><b>With a hand-written data dictionary</b>6,456, counting one Manchester district instead of the whole town. <span>Wrong in 2 of 2 runs; overall score fell from 36 to 32 of 39.</span></div>
+      <div class="ans yes"><b>With a revised dictionary</b>14,477, the whole town. <span>Right in 2 of 2 runs.</span></div>
+      <p class="sowhat">So what: adding context can quietly break simple answers. Only re-running the test showed it.</p>
+    </article>
   </div>
 </div></section>
 
@@ -204,7 +229,7 @@ tr.grp td{font-weight:600;padding-top:18px;color:var(--ink);border-bottom:2px so
   <div>
     <h2>Caching cut Sonnet's cost about 4×; Haiku with checks is about 14× cheaper again</h2>
     <p>Caching lets the API re-read the parts of a conversation it has already seen at a fraction of the price. It doesn't change what the model is asked, so the score changes were within run-to-run noise. Switching to Haiku with checks was the bigger step, and it was more accurate on this test.</p>
-    <p class="cap">Costs at Anthropic's public list prices, per answer. They say nothing about any company's real bill.</p>
+    <p class="cap">Costs at Anthropic's public list prices, per answer. They say nothing about any company's real bill. Accuracy is the share of all 54 questions answered correctly, averaged over 3 runs. Uncached Sonnet was only run on the 39 original questions: 97% there, against 93% for cached Sonnet on the same 39, within run-to-run noise.</p>
   </div>
   <div class="bars" id="costbars" aria-label="Cost per answer by setup"></div>
 </div></section>
@@ -348,7 +373,7 @@ const spy=()=>{spyRaf=0;const line=innerHeight*0.3;let cur=secs[0].id;
 addEventListener('scroll',()=>{if(!spyRaf)spyRaf=requestAnimationFrame(spy)},{passive:true});
 addEventListener('resize',spy);
 spy();
-bars('#costbars',[['Sonnet, no caching',D.caching.uncached_cost,C.sc],['Original Sonnet (cached)',cs,C.sc],['Test 2',ck,C.hk]],D.caching.uncached_cost,v=>`$${v.toFixed(4)}`);
+const pct=a=>Math.round(a*100);const accSC=pct(avg(r.sc.map(x=>x.correct))/54), accHK=pct(avg(r.hk.map(x=>x.correct))/54), accUN=pct((D.caching.uncached[0]+D.caching.uncached[1])/78);bars('#costbars',[['Sonnet, no caching (not run on all 54)',D.caching.uncached_cost,C.sc],[`Original Sonnet, cached (${accSC}%)`,cs,C.sc],[`Test 2 (${accHK}%)`,ck,C.hk]],D.caching.uncached_cost,v=>`$${v.toFixed(4)}`);
 }
 </script>
 </body>
