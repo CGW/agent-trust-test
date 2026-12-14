@@ -3,6 +3,15 @@
   "outputDirectory": "site",
   "cleanUrls": true,
   "redirects": [
-    { "source": "/:path*", "destination": "https://cgw-portfolio.vercel.app/clickhouse/", "permanent": false }
+    {
+      "source": "/",
+      "destination": "https://cgw-portfolio.vercel.app/clickhouse/",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "destination": "https://cgw-portfolio.vercel.app/clickhouse/",
+      "permanent": false
+    }
   ]
 }
