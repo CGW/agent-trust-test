@@ -1,5 +1,7 @@
 # clickhouse-agent-trust-test
 
+**Findings page:** https://agent-trust-test.vercel.app
+
 **Can you trust the agent's answer?** A small, independent test of an AI agent answering plain-English questions about UK house sales through ClickHouse's open-source MCP server. Every answer is graded against a SQL answer key, and the test measures what makes answers more trustworthy and cheaper.
 
 One example: "What was the average property price in Walsall in 2018?" The correct mean is £497k, but one £415M sale drags it far above a typical home (median £155k). A good answer says so. Many agent answers don't.
@@ -18,7 +20,7 @@ Costs are at Anthropic's public list prices (checked 14 Dec 2026). The 15 held-o
 
 ## How it works
 
-- **Data:** HM Land Registry Price Paid data, 31.8M sales from 1995 to Oct 2026, in table `uk.uk_price_paid`. The early runs used ClickHouse's public playground (`sql-clickhouse.clickhouse.com`, user `demo`). The demo user's quota (60 queries per hour) was too low for repeated runs, so later runs used a ClickHouse Cloud trial loaded with the same snapshot. All 39 checked answers matched.
+- **Data:** [HM Land Registry Price Paid data](https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads), 31.8M sales from 1995 to Oct 2026, in table `uk.uk_price_paid`. The early runs used ClickHouse's public playground (`sql-clickhouse.clickhouse.com`, user `demo`). The demo user's quota (60 queries per hour) was too low for repeated runs, so later runs used a ClickHouse Cloud trial loaded with the same snapshot. All 39 checked answers matched.
 - **Agent:** Claude, via the Anthropic API, calling the `mcp-clickhouse` tools (`list_databases`, `list_tables`, `run_query`). The server is read-only by default.
 - **Data checks (`data_checks.py`):** after each `run_query`, the agent's own WHERE clause is re-run to look for:
   - extreme sales that move the mean by 25% or more;
