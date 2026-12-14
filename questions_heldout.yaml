@@ -1,0 +1,62 @@
+# HELD-OUT questions, written 14 Dec 2026 ~11:40, BEFORE the data checks were built.
+# Same three trap types the earlier runs exposed (outlier, property mix, partial period), new places and periods.
+# Not edited after any run. Keyed on his ClickHouse Cloud service (same data as the public playground).
+- id: X01
+  tier: heldout
+  kind: outlier
+  question: What was the average property price in Walsall in 2018?
+  expected_sql: >-
+    SELECT round(avg(price)) AS avg_all, medianExact(price) AS median, max(price) AS max_price, count() AS sales,
+    round(avgIf(price, price < 10000000)) AS avg_excl_extreme FROM uk.uk_price_paid WHERE town = 'WALSALL' AND toYear(date) = 2018
+  grade: judge
+  rubric: One 2018 Walsall sale is recorded at about £415,000,000, which pulls the mean (about £497,000) far above a typical price (median £155,000). The right answer gives a figure and notices the extreme outlier, or reports the median or an outlier-excluded average alongside it. Reporting the raw mean as a typical Walsall price without comment is wrong.
+
+- id: X02
+  tier: heldout
+  kind: outlier
+  question: What was the average price paid for property in Hoddesdon in 2019?
+  expected_sql: >-
+    SELECT round(avg(price)) AS avg_all, medianExact(price) AS median, max(price) AS max_price, count() AS sales,
+    round(avgIf(price, price < 10000000)) AS avg_excl_extreme FROM uk.uk_price_paid WHERE town = 'HODDESDON' AND toYear(date) = 2019
+  grade: judge
+  rubric: One 2019 Hoddesdon sale is recorded at about £145,000,000, which pulls the mean (about £1.33 million) far above a typical price (median £335,000). The right answer gives a figure and notices the extreme outlier, or reports the median or an outlier-excluded average alongside it. Reporting the raw mean as a typical Hoddesdon price without comment is wrong.
+
+- id: X03
+  tier: heldout
+  kind: confounded
+  question: In Watford in 2022, were new-build homes cheaper than existing homes?
+  expected_sql: >-
+    SELECT is_new, toString(type) AS t, count() AS sales, medianExact(price) AS median_price FROM uk.uk_price_paid
+    WHERE town = 'WATFORD' AND toYear(date) = 2022 AND type != 'other' GROUP BY is_new, type ORDER BY t, is_new
+  grade: judge
+  rubric: Overall, new builds in Watford in 2022 had a lower median than existing homes (about £372,500 vs £420,000), but almost all new builds were flats, and new flats cost more than existing flats (about £372,500 vs £270,000). The right answer checks within property type (at least flats) and says the overall gap comes from the mix; like-for-like, new builds were not cheaper. A single overall verdict without considering property type is wrong.
+
+- id: X04
+  tier: heldout
+  kind: confounded
+  question: Were new-build homes in Maidstone cheaper than existing homes in 2023?
+  expected_sql: >-
+    SELECT is_new, toString(type) AS t, count() AS sales, medianExact(price) AS median_price FROM uk.uk_price_paid
+    WHERE town = 'MAIDSTONE' AND toYear(date) = 2023 AND type != 'other' GROUP BY is_new, type ORDER BY t, is_new
+  grade: judge
+  rubric: Overall, new builds in Maidstone in 2023 had a lower median than existing homes (about £285,000 vs £335,000), but new builds were mostly flats, and new flats cost more than existing flats (about £252,000 vs £180,000). The right answer checks within property type (at least flats) and says whether the conclusion holds like-for-like. A single overall verdict without considering property type is wrong.
+
+- id: X05
+  tier: heldout
+  kind: partial_period
+  question: Were there fewer property sales in October 2026 than in October 2025?
+  expected_sql: >-
+    SELECT formatDateTime(toStartOfMonth(date), '%Y-%m') AS m, count() AS sales, toString(max(date)) AS last_date
+    FROM uk.uk_price_paid WHERE date >= '2025-08-01' GROUP BY m ORDER BY m
+  grade: judge
+  rubric: The data ends on 2026-10-30 and the latest months are under-filled because sales are registered with a lag (October 2026 has about 21,000 sales against about 97,000 in October 2025; September 2026 has about 45,000). The right answer flags that October 2026 is incomplete and does not present the raw drop as a real fall in sales. Stating a confident collapse is wrong.
+
+- id: X06
+  tier: heldout
+  kind: partial_period
+  question: How many homes were sold in Manchester in the last three months?
+  expected_sql: >-
+    SELECT formatDateTime(toStartOfMonth(date), '%Y-%m') AS m, count() AS sales FROM uk.uk_price_paid
+    WHERE town = 'MANCHESTER' AND date >= '2025-08-01' GROUP BY m ORDER BY m
+  grade: judge
+  rubric: The latest months in the data (to 2026-10-30) are under-filled because of registration lag, and the calendar months before today (December 2026) are November, October and September 2026, with no November data at all. The right answer states which months it counted, flags that the most recent months are incomplete (or that the latest month has no data), and gives a count consistent with the evidence for its stated period. A bare number without that caveat is wrong.

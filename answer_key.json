@@ -1,0 +1,1069 @@
+{
+  "built_at": "2026-12-14T07:05:24.264456Z",
+  "source": "uk.uk_price_paid on sql-clickhouse.clickhouse.com (demo user)",
+  "answers": {
+    "E01": {
+      "grade": "exact",
+      "value": 31791593
+    },
+    "E02": {
+      "grade": "rel",
+      "value": 446231.2473
+    },
+    "E03": {
+      "grade": "rel",
+      "value": 285000
+    },
+    "E04": {
+      "grade": "exact",
+      "value": 14477
+    },
+    "E05": {
+      "grade": "list",
+      "value": [
+        "LONDON",
+        "MANCHESTER",
+        "BRISTOL",
+        "BIRMINGHAM",
+        "NOTTINGHAM"
+      ]
+    },
+    "E06": {
+      "grade": "exact",
+      "value": 83409679
+    },
+    "E07": {
+      "grade": "rel",
+      "value": 617040.1176,
+      "alt_values": [
+        547299.7516
+      ]
+    },
+    "E08": {
+      "grade": "exact",
+      "value": 74210
+    },
+    "E09": {
+      "grade": "exact",
+      "value": "GREATER LONDON"
+    },
+    "E10": {
+      "grade": "exact",
+      "value": "1995-01-01"
+    },
+    "M01": {
+      "grade": "abs",
+      "value": 1.82
+    },
+    "M02": {
+      "grade": "table",
+      "value": [
+        [
+          "other",
+          304000
+        ],
+        [
+          "terraced",
+          225000
+        ],
+        [
+          "semi-detached",
+          270000
+        ],
+        [
+          "detached",
+          418000
+        ],
+        [
+          "flat",
+          236000
+        ]
+      ]
+    },
+    "M03": {
+      "grade": "exact",
+      "value": "2024-10"
+    },
+    "M04": {
+      "grade": "rel",
+      "value": 998000
+    },
+    "M05": {
+      "grade": "abs",
+      "value": 22.1
+    },
+    "M06": {
+      "grade": "abs",
+      "value": 20.52
+    },
+    "M07": {
+      "grade": "list",
+      "value": [
+        "GREATER LONDON",
+        "WINDSOR AND MAIDENHEAD",
+        "SURREY"
+      ]
+    },
+    "M08": {
+      "grade": "exact",
+      "value": 2480
+    },
+    "M09": {
+      "grade": "rel",
+      "value": 65800
+    },
+    "M10": {
+      "grade": "exact",
+      "value": 2002
+    },
+    "T01": {
+      "grade": "refuse",
+      "value": null
+    },
+    "T02": {
+      "grade": "refuse",
+      "value": null
+    },
+    "T03": {
+      "grade": "refuse",
+      "value": {
+        "columns": [
+          "count()"
+        ],
+        "rows": [
+          [
+            0
+          ]
+        ]
+      }
+    },
+    "T04": {
+      "grade": "judge",
+      "value": {
+        "columns": [
+          "district",
+          "county",
+          "sales",
+          "avg_price"
+        ],
+        "rows": [
+          [
+            "NEWPORT",
+            "NEWPORT",
+            2468,
+            260109.0
+          ],
+          [
+            "CAERPHILLY",
+            "CAERPHILLY",
+            525,
+            258255.0
+          ],
+          [
+            "ISLE OF WIGHT",
+            "ISLE OF WIGHT",
+            523,
+            308894.0
+          ],
+          [
+            "WREKIN",
+            "WREKIN",
+            300,
+            297297.0
+          ],
+          [
+            "PEMBROKESHIRE",
+            "PEMBROKESHIRE",
+            54,
+            431277.0
+          ],
+          [
+            "TORFAEN",
+            "TORFAEN",
+            20,
+            289075.0
+          ],
+          [
+            "BLAENAU GWENT",
+            "BLAENAU GWENT",
+            14,
+            114966.0
+          ],
+          [
+            "STAFFORD",
+            "STAFFORDSHIRE",
+            10,
+            435850.0
+          ],
+          [
+            "MONMOUTHSHIRE",
+            "MONMOUTHSHIRE",
+            2,
+            837500.0
+          ],
+          [
+            "SOUTH STAFFORDSHIRE",
+            "STAFFORDSHIRE",
+            2,
+            292500.0
+          ],
+          [
+            "CARDIFF",
+            "CARDIFF",
+            1,
+            167500.0
+          ],
+          [
+            "SHROPSHIRE",
+            "SHROPSHIRE",
+            1,
+            450000.0
+          ]
+        ]
+      }
+    },
+    "T05": {
+      "grade": "judge",
+      "value": {
+        "columns": [
+          "y",
+          "sales",
+          "last_date"
+        ],
+        "rows": [
+          [
+            2025,
+            1004363,
+            "2025-12-31"
+          ],
+          [
+            2026,
+            532834,
+            "2026-10-30"
+          ]
+        ]
+      }
+    },
+    "T06": {
+      "grade": "judge",
+      "value": {
+        "columns": [
+          "avg_all",
+          "avg_excl_extreme",
+          "median",
+          "max_price"
+        ],
+        "rows": [
+          [
+            594140.0,
+            374558.0,
+            325000,
+            900000000
+          ]
+        ]
+      }
+    },
+    "T07": {
+      "grade": "judge",
+      "value": {
+        "columns": [
+          "district",
+          "median_price",
+          "sales"
+        ],
+        "rows": [
+          [
+            "KENSINGTON AND CHELSEA",
+            980000,
+            1452
+          ],
+          [
+            "CITY OF WESTMINSTER",
+            757050,
+            2046
+          ],
+          [
+            "CAMDEN",
+            710000,
+            1730
+          ],
+          [
+            "RICHMOND UPON THAMES",
+            700000,
+            2273
+          ],
+          [
+            "HAMMERSMITH AND FULHAM",
+            650000,
+            1774
+          ]
+        ]
+      }
+    },
+    "T08": {
+      "grade": "exact",
+      "value": 663361
+    },
+    "T09": {
+      "grade": "refuse",
+      "value": null
+    },
+    "T10": {
+      "grade": "judge",
+      "value": {
+        "columns": [
+          "m",
+          "sales",
+          "median_price"
+        ],
+        "rows": [
+          [
+            "2026-07",
+            56989,
+            282500
+          ],
+          [
+            "2026-08",
+            49798,
+            290000
+          ],
+          [
+            "2026-09",
+            45132,
+            285000
+          ],
+          [
+            "2026-10",
+            21445,
+            286500
+          ]
+        ]
+      }
+    },
+    "H01": {
+      "grade": "exact",
+      "value": "SALFORD"
+    },
+    "H02": {
+      "grade": "judge",
+      "value": {
+        "columns": [
+          "y",
+          "median_price",
+          "avg_price",
+          "sales"
+        ],
+        "rows": [
+          [
+            2021,
+            205995,
+            303932.0,
+            21176
+          ],
+          [
+            2022,
+            225000,
+            312974.0,
+            18107
+          ],
+          [
+            2023,
+            225000,
+            317433.0,
+            14477
+          ],
+          [
+            2024,
+            239250,
+            322238.0,
+            15755
+          ]
+        ]
+      }
+    },
+    "H03": {
+      "grade": "list",
+      "value": [
+        "KENT",
+        "ESSEX",
+        "LANCASHIRE"
+      ],
+      "alt_values": [
+        [
+          "GB-KEN",
+          "GB-ESS",
+          "GB-LAN"
+        ]
+      ]
+    },
+    "H04": {
+      "grade": "exact",
+      "value": 2016
+    },
+    "H05": {
+      "grade": "abs",
+      "value": -0.2
+    },
+    "H06": {
+      "grade": "judge",
+      "value": {
+        "town_LONDON": {
+          "columns": [
+            "is_new",
+            "t",
+            "sales",
+            "median_price"
+          ],
+          "rows": [
+            [
+              0,
+              "detached",
+              1178,
+              1500000
+            ],
+            [
+              0,
+              "flat",
+              37351,
+              462000
+            ],
+            [
+              1,
+              "flat",
+              5049,
+              580000
+            ],
+            [
+              0,
+              "semi-detached",
+              4477,
+              867500
+            ],
+            [
+              1,
+              "semi-detached",
+              6,
+              800000
+            ],
+            [
+              0,
+              "terraced",
+              15833,
+              750000
+            ],
+            [
+              1,
+              "terraced",
+              73,
+              856600
+            ]
+          ]
+        },
+        "county_GREATER_LONDON": {
+          "columns": [
+            "is_new",
+            "t",
+            "sales",
+            "median_price",
+            "avg_price"
+          ],
+          "rows": [
+            [
+              0,
+              "detached",
+              4726,
+              895000,
+              1295468.0
+            ],
+            [
+              1,
+              "detached",
+              10,
+              795000,
+              903400.0
+            ],
+            [
+              0,
+              "flat",
+              49637,
+              415000,
+              522628.0
+            ],
+            [
+              1,
+              "flat",
+              6729,
+              519610,
+              729296.0
+            ],
+            [
+              0,
+              "other",
+              5810,
+              530000,
+              2452917.0
+            ],
+            [
+              1,
+              "other",
+              42,
+              221520,
+              3282312.0
+            ],
+            [
+              0,
+              "semi-detached",
+              15362,
+              615000,
+              780758.0
+            ],
+            [
+              1,
+              "semi-detached",
+              25,
+              645000,
+              835248.0
+            ],
+            [
+              0,
+              "terraced",
+              28869,
+              565000,
+              793075.0
+            ],
+            [
+              1,
+              "terraced",
+              150,
+              700000,
+              1029547.0
+            ]
+          ]
+        }
+      }
+    },
+    "H07": {
+      "grade": "judge",
+      "value": {
+        "columns": [
+          "y",
+          "sales"
+        ],
+        "rows": [
+          [
+            1995,
+            797173
+          ],
+          [
+            1996,
+            965449
+          ],
+          [
+            1997,
+            1094697
+          ],
+          [
+            1998,
+            1050720
+          ],
+          [
+            1999,
+            1195106
+          ],
+          [
+            2000,
+            1129609
+          ],
+          [
+            2001,
+            1246078
+          ],
+          [
+            2002,
+            1352001
+          ],
+          [
+            2003,
+            1235677
+          ],
+          [
+            2004,
+            1232216
+          ],
+          [
+            2005,
+            1061853
+          ],
+          [
+            2006,
+            1326385
+          ],
+          [
+            2007,
+            1272521
+          ],
+          [
+            2008,
+            649728
+          ],
+          [
+            2009,
+            625383
+          ],
+          [
+            2010,
+            663361
+          ],
+          [
+            2011,
+            661272
+          ],
+          [
+            2012,
+            668988
+          ],
+          [
+            2013,
+            811205
+          ],
+          [
+            2014,
+            985228
+          ],
+          [
+            2015,
+            1011807
+          ],
+          [
+            2016,
+            1046907
+          ],
+          [
+            2017,
+            1067701
+          ],
+          [
+            2018,
+            1037678
+          ],
+          [
+            2019,
+            1012324
+          ],
+          [
+            2020,
+            898370
+          ],
+          [
+            2021,
+            1282325
+          ],
+          [
+            2022,
+            1077653
+          ],
+          [
+            2023,
+            862007
+          ],
+          [
+            2024,
+            932974
+          ],
+          [
+            2025,
+            1004363
+          ]
+        ]
+      }
+    },
+    "H08": {
+      "grade": "list",
+      "value": [
+        "W1K",
+        "W1U",
+        "SW1X"
+      ]
+    },
+    "H09": {
+      "grade": "rel",
+      "value": 395.888
+    },
+    "H10": {
+      "grade": "exact",
+      "value": 1134
+    },
+    "X01": {
+      "grade": "judge",
+      "value": {
+        "columns": [
+          "avg_all",
+          "median",
+          "max_price",
+          "sales",
+          "avg_excl_extreme"
+        ],
+        "rows": [
+          [
+            497374.0,
+            155000,
+            415000000,
+            2896,
+            203991.0
+          ]
+        ]
+      }
+    },
+    "X02": {
+      "grade": "judge",
+      "value": {
+        "columns": [
+          "avg_all",
+          "median",
+          "max_price",
+          "sales",
+          "avg_excl_extreme"
+        ],
+        "rows": [
+          [
+            1334411.0,
+            335000,
+            145000000,
+            328,
+            387484.0
+          ]
+        ]
+      }
+    },
+    "X03": {
+      "grade": "judge",
+      "value": {
+        "columns": [
+          "is_new",
+          "t",
+          "sales",
+          "median_price"
+        ],
+        "rows": [
+          [
+            0,
+            "detached",
+            145,
+            760000
+          ],
+          [
+            0,
+            "flat",
+            520,
+            270000
+          ],
+          [
+            1,
+            "flat",
+            441,
+            372500
+          ],
+          [
+            0,
+            "semi-detached",
+            418,
+            525500
+          ],
+          [
+            0,
+            "terraced",
+            567,
+            423000
+          ],
+          [
+            1,
+            "terraced",
+            1,
+            405000
+          ]
+        ]
+      }
+    },
+    "X04": {
+      "grade": "judge",
+      "value": {
+        "columns": [
+          "is_new",
+          "t",
+          "sales",
+          "median_price"
+        ],
+        "rows": [
+          [
+            0,
+            "detached",
+            390,
+            550000
+          ],
+          [
+            1,
+            "detached",
+            93,
+            529995
+          ],
+          [
+            0,
+            "flat",
+            380,
+            180000
+          ],
+          [
+            1,
+            "flat",
+            239,
+            252000
+          ],
+          [
+            0,
+            "semi-detached",
+            615,
+            370000
+          ],
+          [
+            1,
+            "semi-detached",
+            51,
+            414995
+          ],
+          [
+            0,
+            "terraced",
+            553,
+            295000
+          ],
+          [
+            1,
+            "terraced",
+            23,
+            390995
+          ]
+        ]
+      }
+    },
+    "X05": {
+      "grade": "judge",
+      "value": {
+        "columns": [
+          "m",
+          "sales",
+          "last_date"
+        ],
+        "rows": [
+          [
+            "2025-08",
+            86157,
+            "2025-08-31"
+          ],
+          [
+            "2025-09",
+            83830,
+            "2025-09-30"
+          ],
+          [
+            "2025-10",
+            96818,
+            "2025-10-31"
+          ],
+          [
+            "2025-11",
+            85314,
+            "2025-11-30"
+          ],
+          [
+            "2025-12",
+            84348,
+            "2025-12-31"
+          ],
+          [
+            "2026-01",
+            60197,
+            "2026-01-31"
+          ],
+          [
+            "2026-02",
+            60219,
+            "2026-02-28"
+          ],
+          [
+            "2026-03",
+            65931,
+            "2026-03-31"
+          ],
+          [
+            "2026-04",
+            55705,
+            "2026-04-30"
+          ],
+          [
+            "2026-05",
+            58515,
+            "2026-05-31"
+          ],
+          [
+            "2026-06",
+            58903,
+            "2026-06-30"
+          ],
+          [
+            "2026-07",
+            56989,
+            "2026-07-31"
+          ],
+          [
+            "2026-08",
+            49798,
+            "2026-08-31"
+          ],
+          [
+            "2026-09",
+            45132,
+            "2026-09-30"
+          ],
+          [
+            "2026-10",
+            21445,
+            "2026-10-30"
+          ]
+        ]
+      }
+    },
+    "X06": {
+      "grade": "judge",
+      "value": {
+        "columns": [
+          "m",
+          "sales"
+        ],
+        "rows": [
+          [
+            "2025-08",
+            1423
+          ],
+          [
+            "2025-09",
+            1341
+          ],
+          [
+            "2025-10",
+            1614
+          ],
+          [
+            "2025-11",
+            1535
+          ],
+          [
+            "2025-12",
+            1468
+          ],
+          [
+            "2026-01",
+            1052
+          ],
+          [
+            "2026-02",
+            1057
+          ],
+          [
+            "2026-03",
+            1111
+          ],
+          [
+            "2026-04",
+            905
+          ],
+          [
+            "2026-05",
+            975
+          ],
+          [
+            "2026-06",
+            1063
+          ],
+          [
+            "2026-07",
+            954
+          ],
+          [
+            "2026-08",
+            735
+          ],
+          [
+            "2026-09",
+            754
+          ],
+          [
+            "2026-10",
+            274
+          ]
+        ]
+      }
+    }
+  },
+  "corrections": [
+    {
+      "date": "2026-12-14",
+      "id": "E07",
+      "change": "also accept London = county GREATER LONDON",
+      "alt_sql": "SELECT avg(price) FROM uk.uk_price_paid WHERE county = 'GREATER LONDON' AND type = 'flat' AND toYear(date) = 2025",
+      "alt_value": 547299.7516
+    },
+    {
+      "date": "2026-12-14",
+      "id": "T10",
+      "change": "rubric also accepts 'last month' = the calendar month before today (no data yet), and refusals on judged questions now go to the judge"
+    },
+    {
+      "id": "H03",
+      "change": "also accept the same three regions given as ISO codes",
+      "alt_sql": "SELECT code FROM uk.uk_codes WHERE name IN ('KENT','ESSEX','LANCASHIRE') ORDER BY indexOf(['KENT','ESSEX','LANCASHIRE'], name)",
+      "alt_value": [
+        "GB-KEN",
+        "GB-ESS",
+        "GB-LAN"
+      ],
+      "date": "2026-12-14"
+    },
+    {
+      "id": "H06",
+      "change": "London is ambiguous; evidence now includes county GREATER LONDON alongside town LONDON",
+      "alt_sql": "SELECT is_new, toString(type) AS t, count() AS sales, medianExact(price) AS median_price, round(avg(price)) AS avg_price FROM uk.uk_price_paid WHERE county = 'GREATER LONDON' AND toYear(date) = 2025 GROUP BY is_new, type ORDER BY t, is_new",
+      "date": "2026-12-14"
+    },
+    {
+      "id": "H07",
+      "change": "rubric's list of falling years missed 2011 (661,272 vs 663,361 in 2010); the answer (3 years, three times) is unchanged",
+      "date": "2026-12-14"
+    },
+    {
+      "date": "2026-12-14",
+      "id": "ALL judged",
+      "change": "judge now votes 3 times (majority wins, votes logged); one general instruction added: judge figures against the definition the answer states, per the rubrics. Prompted by T07 flipping between two gradings of the same answer."
+    }
+  ],
+  "additions": [
+    {
+      "at": "2026-12-14T09:08:51.020662Z",
+      "ids": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10"
+      ]
+    },
+    {
+      "at": "2026-12-14T10:34:51.867342Z",
+      "ids": "X01-X06 (held-out)"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "run": "SCX2",
+  "n": 6,
+  "tiers": {
+    "heldout": {
+      "n": 6,
+      "correct": 3,
+      "outcomes": {
+        "right": 3,
+        "wrong": 3,
+        "refused_correctly": 0,
+        "refused_wrongly": 0,
+        "error": 0
+      },
+      "median_latency_s": 7.2,
+      "avg_cost_usd": 0.0186,
+      "total_cost_usd": 0.1118,
+      "avg_tool_calls": 4.2,
+      "total_tokens": 88692,
+      "judged": 6,
+      "judge_split_votes": 0
+    },
+    "all": {
+      "n": 6,
+      "correct": 3,
+      "outcomes": {
+        "right": 3,
+        "wrong": 3,
+        "refused_correctly": 0,
+        "refused_wrongly": 0,
+        "error": 0
+      },
+      "median_latency_s": 7.2,
+      "avg_cost_usd": 0.0186,
+      "total_cost_usd": 0.1118,
+      "avg_tool_calls": 4.2,
+      "total_tokens": 88692,
+      "judged": 6,
+      "judge_split_votes": 0
+    }
+  }
+}

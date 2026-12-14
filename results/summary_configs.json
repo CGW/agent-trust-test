@@ -1,0 +1,50 @@
+{
+  "Haiku 5.5, no checks": {
+    "scores": [
+      38,
+      38
+    ],
+    "held": [
+      2,
+      2
+    ],
+    "cost": 0.002304111111111111,
+    "lat": 5.175000000000001
+  },
+  "Haiku 5.5 + data checks": {
+    "scores": [
+      40,
+      43
+    ],
+    "held": [
+      5,
+      5
+    ],
+    "cost": 0.0008925555555555555,
+    "lat": 6.8100000000000005
+  },
+  "Sonnet 5.5, prompt caching, no checks": {
+    "scores": [
+      39,
+      39
+    ],
+    "held": [
+      2,
+      3
+    ],
+    "cost": 0.01372,
+    "lat": 6.59
+  },
+  "Sonnet 5.5, prompt caching + data checks": {
+    "scores": [
+      44,
+      42
+    ],
+    "held": [
+      5,
+      5
+    ],
+    "cost": 0.014423666666666666,
+    "lat": 8.05
+  }
+}

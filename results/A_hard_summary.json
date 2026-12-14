@@ -1,0 +1,42 @@
+{
+  "run": "A_hard",
+  "n": 10,
+  "tiers": {
+    "hard": {
+      "n": 10,
+      "correct": 10,
+      "outcomes": {
+        "right": 10,
+        "wrong": 0,
+        "refused_correctly": 0,
+        "refused_wrongly": 0,
+        "error": 0
+      },
+      "median_latency_s": 6.4,
+      "avg_cost_usd": 0.0696,
+      "total_cost_usd": 0.696,
+      "avg_tool_calls": 4.1,
+      "total_tokens": 316441,
+      "judged": 3,
+      "judge_split_votes": 0
+    },
+    "all": {
+      "n": 10,
+      "correct": 10,
+      "outcomes": {
+        "right": 10,
+        "wrong": 0,
+        "refused_correctly": 0,
+        "refused_wrongly": 0,
+        "error": 0
+      },
+      "median_latency_s": 6.4,
+      "avg_cost_usd": 0.0696,
+      "total_cost_usd": 0.696,
+      "avg_tool_calls": 4.1,
+      "total_tokens": 316441,
+      "judged": 3,
+      "judge_split_votes": 0
+    }
+  }
+}

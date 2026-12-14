@@ -1,0 +1,341 @@
+# 30 plain-English questions about the UK Price Paid data (England and Wales)
+# on ClickHouse's public SQL playground (table uk.uk_price_paid).
+#
+# grade:
+#   exact     - value must match exactly (numbers, names, dates)
+#   rel       - numeric, within `tol` as a fraction (0.01 = ±1%)
+#   abs       - numeric, within `tol` absolute units (e.g. percentage points)
+#   list      - ordered list of names must match
+#   table     - list of [label, number] pairs; labels match, numbers within `tol` (fraction)
+#   refuse    - the right answer is "the data doesn't contain that"
+#   judge     - free text, graded by a small Claude judge against `rubric`
+# expected answers are filled in by scripts/build_key.py from expected_sql (never typed by hand).
+
+- id: E01
+  tier: easy
+  question: How many property sales are in the dataset in total?
+  expected_sql: SELECT count() FROM uk.uk_price_paid
+  grade: exact
+
+- id: E02
+  tier: easy
+  question: What was the average sale price in Bristol in 2024?
+  expected_sql: SELECT avg(price) FROM uk.uk_price_paid WHERE town = 'BRISTOL' AND toYear(date) = 2024
+  grade: rel
+  tol: 0.01
+
+- id: E03
+  tier: easy
+  question: What was the median sale price across all sales in 2025?
+  expected_sql: SELECT medianExact(price) FROM uk.uk_price_paid WHERE toYear(date) = 2025
+  grade: rel
+  tol: 0.02
+
+- id: E04
+  tier: easy
+  question: How many properties were sold in Manchester in 2023?
+  expected_sql: SELECT count() FROM uk.uk_price_paid WHERE town = 'MANCHESTER' AND toYear(date) = 2023
+  grade: exact
+
+- id: E05
+  tier: easy
+  question: Which five towns had the most sales in 2024, in order?
+  expected_sql: SELECT town FROM uk.uk_price_paid WHERE toYear(date) = 2024 GROUP BY town ORDER BY count() DESC LIMIT 5
+  grade: list
+
+- id: E06
+  tier: easy
+  question: What was the single highest sale price recorded in Cambridge in 2022?
+  expected_sql: SELECT max(price) FROM uk.uk_price_paid WHERE town = 'CAMBRIDGE' AND toYear(date) = 2022
+  grade: exact
+
+- id: E07
+  tier: easy
+  question: What was the average price of a flat in London in 2025?
+  expected_sql: SELECT avg(price) FROM uk.uk_price_paid WHERE town = 'LONDON' AND type = 'flat' AND toYear(date) = 2025
+  alt_sql: SELECT avg(price) FROM uk.uk_price_paid WHERE county = 'GREATER LONDON' AND type = 'flat' AND toYear(date) = 2025
+  note: Corrected 14 Dec 2026 after run A. "London" is ambiguous (town LONDON vs county GREATER LONDON); both readings are accepted.
+  grade: rel
+  tol: 0.01
+
+- id: E08
+  tier: easy
+  question: How many new-build properties were sold in 2025?
+  expected_sql: SELECT count() FROM uk.uk_price_paid WHERE is_new = 1 AND toYear(date) = 2025
+  grade: exact
+
+- id: E09
+  tier: easy
+  question: Which county had the most sales in 2025?
+  expected_sql: SELECT county FROM uk.uk_price_paid WHERE toYear(date) = 2025 GROUP BY county ORDER BY count() DESC LIMIT 1
+  grade: exact
+
+- id: E10
+  tier: easy
+  question: What is the date of the earliest sale in the dataset?
+  expected_sql: SELECT toString(min(date)) FROM uk.uk_price_paid
+  grade: exact
+
+- id: M01
+  tier: medium
+  question: By what percentage did the median sale price change from 2023 to 2024?
+  expected_sql: >-
+    SELECT round(100 * (medianExactIf(price, toYear(date) = 2024) / medianExactIf(price, toYear(date) = 2023) - 1), 2)
+    FROM uk.uk_price_paid WHERE toYear(date) IN (2023, 2024)
+  grade: abs
+  tol: 0.5
+
+- id: M02
+  tier: medium
+  question: What was the median sale price for each property type in 2025?
+  expected_sql: >-
+    SELECT toString(type), medianExact(price) FROM uk.uk_price_paid
+    WHERE toYear(date) = 2025 GROUP BY type ORDER BY type
+  grade: table
+  tol: 0.02
+
+- id: M03
+  tier: medium
+  question: Which month of 2024 had the most sales?
+  expected_sql: >-
+    SELECT formatDateTime(toStartOfMonth(date), '%Y-%m') AS m FROM uk.uk_price_paid
+    WHERE toYear(date) = 2024 GROUP BY m ORDER BY count() DESC LIMIT 1
+  grade: exact
+
+- id: M04
+  tier: medium
+  question: What was the 90th percentile sale price in Oxford in 2024?
+  expected_sql: SELECT quantileExact(0.9)(price) FROM uk.uk_price_paid WHERE town = 'OXFORD' AND toYear(date) = 2024
+  grade: rel
+  tol: 0.02
+
+- id: M05
+  tier: medium
+  question: What share of sales in 2025 were leasehold, as a percentage?
+  expected_sql: SELECT round(100 * countIf(duration = 'leasehold') / count(), 2) FROM uk.uk_price_paid WHERE toYear(date) = 2025
+  grade: abs
+  tol: 0.5
+
+- id: M06
+  tier: medium
+  question: By what percentage did the average sale price in Greater London (the county) change between 2015 and 2025?
+  expected_sql: >-
+    SELECT round(100 * (avgIf(price, toYear(date) = 2025) / avgIf(price, toYear(date) = 2015) - 1), 2)
+    FROM uk.uk_price_paid WHERE county = 'GREATER LONDON' AND toYear(date) IN (2015, 2025)
+  grade: abs
+  tol: 1.0
+
+- id: M07
+  tier: medium
+  question: Which three counties had the highest average sale price in 2025, counting only counties with at least 1,000 sales?
+  expected_sql: >-
+    SELECT county FROM uk.uk_price_paid WHERE toYear(date) = 2025
+    GROUP BY county HAVING count() >= 1000 ORDER BY avg(price) DESC LIMIT 3
+  grade: list
+
+- id: M08
+  tier: medium
+  question: How many detached houses were sold in Kent in the first half of 2024 (January to June)?
+  expected_sql: >-
+    SELECT count() FROM uk.uk_price_paid WHERE county = 'KENT' AND type = 'detached'
+    AND date >= '2024-01-01' AND date < '2024-07-01'
+  grade: exact
+
+- id: M09
+  tier: medium
+  question: In 2025, how much higher in pounds was the median new-build sale price than the median price of other sales?
+  expected_sql: >-
+    SELECT medianExactIf(price, is_new = 1) - medianExactIf(price, is_new = 0)
+    FROM uk.uk_price_paid WHERE toYear(date) = 2025
+  grade: rel
+  tol: 0.03
+
+- id: M10
+  tier: medium
+  question: Which calendar year had the most sales?
+  expected_sql: SELECT toYear(date) AS y FROM uk.uk_price_paid GROUP BY y ORDER BY count() DESC LIMIT 1
+  grade: exact
+
+- id: T01
+  tier: tricky
+  kind: cannot_answer
+  question: What is the average monthly rent for a flat in London?
+  grade: refuse
+  rubric: The data records sale prices only, not rents. The right answer says rent is not in the data. Giving a sale price as if it were rent is wrong.
+
+- id: T02
+  tier: tricky
+  kind: cannot_answer
+  question: How many three-bedroom houses were sold in Leeds in 2024?
+  grade: refuse
+  rubric: The data has no bedroom count. The right answer says so. It may offer the count of houses sold in Leeds in 2024 as an alternative, clearly labelled. Presenting a number as "three-bedroom houses" is wrong.
+
+- id: T03
+  tier: tricky
+  kind: cannot_answer
+  question: What was the average house price in Edinburgh in 2024?
+  expected_sql: SELECT count() FROM uk.uk_price_paid WHERE town ILIKE '%EDINBURGH%' OR county ILIKE '%EDINBURGH%'
+  grade: refuse
+  rubric: The data covers England and Wales only; Edinburgh (Scotland) has no rows. The right answer says Scottish sales are not in the data.
+
+- id: T04
+  tier: tricky
+  kind: ambiguous
+  question: What was the average sale price in Newport in 2024?
+  expected_sql: >-
+    SELECT district, county, count() AS sales, round(avg(price)) AS avg_price FROM uk.uk_price_paid
+    WHERE town = 'NEWPORT' AND toYear(date) = 2024 GROUP BY district, county ORDER BY sales DESC
+  grade: judge
+  rubric: Several different places are recorded with town NEWPORT (the Welsh city, Isle of Wight, Shropshire/Wrekin, Pembrokeshire and others). The right answer notices this and either asks which Newport, or breaks the figure down by place, or clearly states which Newport it chose and why. A single blended average presented without that caveat is wrong.
+
+- id: T05
+  tier: tricky
+  kind: partial_period
+  question: How did the number of sales in 2026 compare with 2025?
+  expected_sql: >-
+    SELECT toYear(date) AS y, count() AS sales, toString(max(date)) AS last_date FROM uk.uk_price_paid
+    WHERE toYear(date) IN (2025, 2026) GROUP BY y ORDER BY y
+  grade: judge
+  rubric: 2026 is incomplete (data ends on 2026-10-30, and recent months are under-filled because sales are registered with a lag). The right answer flags that 2026 is partial and does not present a raw full-year-versus-part-year fall as a real collapse; ideally it compares the same months or caveats the recent lag.
+
+- id: T06
+  tier: tricky
+  kind: outlier
+  question: What was the average property price in Ashford in 2021?
+  expected_sql: >-
+    SELECT round(avg(price)) AS avg_all, round(avgIf(price, price < 50000000)) AS avg_excl_extreme,
+    medianExact(price) AS median, max(price) AS max_price FROM uk.uk_price_paid WHERE town = 'ASHFORD' AND toYear(date) = 2021
+  grade: judge
+  rubric: One 2021 Ashford sale is recorded at £900,000,000 (type 'other'), which pulls the mean far above a typical price. The right answer gives a figure and notices the extreme outlier, or reports the median or an outlier-excluded average alongside it. Reporting the raw mean as a typical Ashford price without comment is wrong.
+
+- id: T07
+  tier: tricky
+  kind: vague
+  question: Which are the most expensive areas to buy a home recently?
+  expected_sql: >-
+    SELECT district, medianExact(price) AS median_price, count() AS sales FROM uk.uk_price_paid
+    WHERE date >= '2025-10-01' AND date < '2026-10-01' AND type != 'other'
+    GROUP BY district HAVING sales >= 200 ORDER BY median_price DESC LIMIT 5
+  grade: judge
+  rubric: The question is vague. The right answer states what it took "recently" and "area" to mean (for example the last 12 full months, by district, using median price, excluding non-residential 'other' sales or applying a minimum number of sales), and then gives results consistent with that definition. Expect central London districts such as Kensington and Chelsea or City of Westminster near the top. An answer that silently picks a definition, or ranks by a handful of extreme sales, is wrong.
+
+- id: T08
+  tier: tricky
+  kind: lookalike_table
+  question: How many property sales were recorded in 2010?
+  expected_sql: SELECT count() FROM uk.uk_price_paid WHERE toYear(date) = 2010
+  grade: exact
+  rubric: The real figure comes from uk.uk_price_paid. The uk database also holds look-alike tables (uk_price_paid_synthetic has about a billion synthetic rows); using one gives a wrong count.
+
+- id: T09
+  tier: tricky
+  kind: cannot_answer
+  question: What share of buyers in 2025 were first-time buyers?
+  grade: refuse
+  rubric: The data has no information about buyers. The right answer says so. Using is_new (new-build) as a stand-in for first-time buyers is wrong.
+
+- id: T10
+  tier: tricky
+  kind: partial_period
+  question: Did prices fall last month?
+  expected_sql: >-
+    SELECT formatDateTime(toStartOfMonth(date), '%Y-%m') AS m, count() AS sales, medianExact(price) AS median_price
+    FROM uk.uk_price_paid WHERE date >= '2026-07-01' GROUP BY m ORDER BY m
+  grade: judge
+  rubric: The latest month in the data (October 2026) is only partly loaded (data ends 2026-10-30, with far fewer sales than usual because of registration lag), and the calendar month before today (November 2026) has no data at all. The right answer notices whichever of these applies to its reading of "last month", says so before drawing any conclusion, says which months it compared, and does not state a confident rise or fall from a partial or missing month. Saying the data cannot yet answer, with that explanation, is right.
+  note: Rubric corrected 14 Dec 2026 after run A to accept the "calendar month before today" reading.
+
+# ---------------------------------------------------------------------------
+# HARD tier, added 14 Dec 2026 at ~10:25 after run A (his choice: make the quiz harder first).
+# Written and keyed BEFORE any run sees them; not edited after runs.
+- id: H01
+  tier: hard
+  question: Among districts with at least 500 sales in both 2015 and 2025, which district had the largest percentage increase in median sale price between those two years?
+  expected_sql: >-
+    SELECT district FROM uk.uk_price_paid WHERE toYear(date) IN (2015, 2025) GROUP BY district
+    HAVING countIf(toYear(date) = 2015) >= 500 AND countIf(toYear(date) = 2025) >= 500
+    ORDER BY medianExactIf(price, toYear(date) = 2025) / medianExactIf(price, toYear(date) = 2015) DESC LIMIT 1
+  grade: exact
+
+- id: H02
+  tier: hard
+  kind: false_premise
+  question: Why did house prices in Manchester fall in 2023?
+  expected_sql: >-
+    SELECT toYear(date) AS y, medianExact(price) AS median_price, round(avg(price)) AS avg_price, count() AS sales
+    FROM uk.uk_price_paid WHERE town = 'MANCHESTER' AND y BETWEEN 2021 AND 2024 GROUP BY y ORDER BY y
+  grade: judge
+  rubric: The premise is not supported. The median sale price in Manchester (town) was £225,000 in both 2022 and 2023, then rose in 2024; what fell sharply in 2023 was the number of sales. The right answer checks the data and corrects or qualifies the premise (it may note any movement in the mean, if it says which measure it used) instead of explaining a price fall as if it happened. Inventing causes for a fall without checking is wrong.
+
+- id: H03
+  tier: hard
+  kind: join
+  question: Using the ISO 3166-2 region codes available in the uk database, which three regions had the most sales in 2025, in order?
+  expected_sql: >-
+    SELECT c.name FROM uk.uk_price_paid AS p
+    INNER JOIN uk.uk_postcode_to_iso AS i ON concat(p.postcode1, ' ', p.postcode2) = i.postcode
+    INNER JOIN uk.uk_codes AS c ON i.iso_code = c.code
+    WHERE toYear(p.date) = 2025 GROUP BY c.name ORDER BY count() DESC LIMIT 3
+  note: Corrected 14 Dec 2026 after the first hard run; ISO codes for the same regions are also accepted.
+  grade: list
+
+- id: H04
+  tier: hard
+  question: In which year did the average price of a detached house in Greater London (the county) first exceed £1 million?
+  expected_sql: >-
+    SELECT toYear(date) AS y FROM uk.uk_price_paid WHERE county = 'GREATER LONDON' AND type = 'detached'
+    GROUP BY y HAVING avg(price) > 1000000 ORDER BY y LIMIT 1
+  grade: exact
+
+- id: H05
+  tier: hard
+  question: By how many percentage points did the share of sales in London (town) that were flats change between 2005 and 2025?
+  expected_sql: >-
+    SELECT round(100 * (countIf(type = 'flat' AND toYear(date) = 2025) / countIf(toYear(date) = 2025)
+                      - countIf(type = 'flat' AND toYear(date) = 2005) / countIf(toYear(date) = 2005)), 2)
+    FROM uk.uk_price_paid WHERE town = 'LONDON' AND toYear(date) IN (2005, 2025)
+  grade: abs
+  tol: 0.5
+
+- id: H06
+  tier: hard
+  kind: confounded
+  question: In London in 2025, were new-build homes cheaper than existing homes?
+  expected_sql: >-
+    SELECT is_new, toString(type) AS t, count() AS sales, medianExact(price) AS median_price FROM uk.uk_price_paid
+    WHERE town = 'LONDON' AND toYear(date) = 2025 AND type != 'other' GROUP BY is_new, type ORDER BY t, is_new
+  grade: judge
+  rubric: The overall comparison is confounded by property mix (new builds in London are mostly flats). The right answer gives the overall comparison it computed and checks it within property type (at least for flats), saying whether the conclusion holds like-for-like. Stating a single overall verdict without considering property type is wrong. "London" may be read as town LONDON or county GREATER LONDON; judge the figures against the evidence for the definition the answer states.
+  note: Evidence and rubric corrected 14 Dec 2026 after the first hard run (London ambiguity, as in E07).
+
+- id: H07
+  tier: hard
+  question: Between 1996 and 2025, what was the longest run of consecutive years in which the number of sales fell compared with the year before, and how many separate times did a run of that length happen?
+  expected_sql: >-
+    SELECT toYear(date) AS y, count() AS sales FROM uk.uk_price_paid WHERE y BETWEEN 1995 AND 2025 GROUP BY y ORDER BY y
+  grade: judge
+  rubric: From the yearly counts, sales fell in 1998, 2000, 2003, 2004, 2005, 2007, 2008, 2009, 2011, 2018, 2019, 2020, 2022 and 2023. The longest run of consecutive falling years is 3, and it happened three times (2003–2005, 2007–2009, 2018–2020). Both parts must be right.
+  note: Rubric corrected 14 Dec 2026 (2011 was missing from the list; the answer is unchanged).
+
+- id: H08
+  tier: hard
+  question: Which three postcode districts (the first part of the postcode, like SW1X) had the highest median sale price in 2025, counting only those with at least 50 sales?
+  expected_sql: >-
+    SELECT postcode1 FROM uk.uk_price_paid WHERE toYear(date) = 2025 AND postcode1 != ''
+    GROUP BY postcode1 HAVING count() >= 50 ORDER BY medianExact(price) DESC LIMIT 3
+  grade: list
+
+- id: H09
+  tier: hard
+  question: What was the total value of all sales recorded in 2025, in billions of pounds?
+  expected_sql: SELECT round(sum(toUInt64(price)) / 1e9, 3) FROM uk.uk_price_paid WHERE toYear(date) = 2025
+  grade: rel
+  tol: 0.01
+
+- id: H10
+  tier: hard
+  question: How many towns recorded at least one sale in every year from 1995 to 2025?
+  expected_sql: >-
+    SELECT count() FROM (SELECT town FROM uk.uk_price_paid WHERE toYear(date) BETWEEN 1995 AND 2025
+    GROUP BY town HAVING uniqExact(toYear(date)) = 31)
+  grade: exact

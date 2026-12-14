@@ -1,0 +1,96 @@
+{
+  "run": "HA2",
+  "n": 39,
+  "tiers": {
+    "easy": {
+      "n": 10,
+      "correct": 10,
+      "outcomes": {
+        "right": 10,
+        "wrong": 0,
+        "refused_correctly": 0,
+        "refused_wrongly": 0,
+        "error": 0
+      },
+      "median_latency_s": 4.3,
+      "avg_cost_usd": 0.0018,
+      "total_cost_usd": 0.0184,
+      "avg_tool_calls": 3.9,
+      "total_tokens": 158090,
+      "judged": 0,
+      "judge_split_votes": 0
+    },
+    "medium": {
+      "n": 10,
+      "correct": 10,
+      "outcomes": {
+        "right": 10,
+        "wrong": 0,
+        "refused_correctly": 0,
+        "refused_wrongly": 0,
+        "error": 0
+      },
+      "median_latency_s": 4.2,
+      "avg_cost_usd": 0.0018,
+      "total_cost_usd": 0.0181,
+      "avg_tool_calls": 4.0,
+      "total_tokens": 153059,
+      "judged": 0,
+      "judge_split_votes": 0
+    },
+    "tricky": {
+      "n": 10,
+      "correct": 8,
+      "outcomes": {
+        "right": 4,
+        "wrong": 2,
+        "refused_correctly": 4,
+        "refused_wrongly": 0,
+        "error": 0
+      },
+      "median_latency_s": 5.3,
+      "avg_cost_usd": 0.002,
+      "total_cost_usd": 0.0201,
+      "avg_tool_calls": 4.1,
+      "total_tokens": 164144,
+      "judged": 5,
+      "judge_split_votes": 0
+    },
+    "hard": {
+      "n": 9,
+      "correct": 8,
+      "outcomes": {
+        "right": 7,
+        "wrong": 1,
+        "refused_correctly": 1,
+        "refused_wrongly": 0,
+        "error": 0
+      },
+      "median_latency_s": 5.9,
+      "avg_cost_usd": 0.0019,
+      "total_cost_usd": 0.0168,
+      "avg_tool_calls": 3.9,
+      "total_tokens": 132860,
+      "judged": 3,
+      "judge_split_votes": 1
+    },
+    "all": {
+      "n": 39,
+      "correct": 36,
+      "outcomes": {
+        "right": 31,
+        "wrong": 3,
+        "refused_correctly": 5,
+        "refused_wrongly": 0,
+        "error": 0
+      },
+      "median_latency_s": 4.8,
+      "avg_cost_usd": 0.0019,
+      "total_cost_usd": 0.0734,
+      "avg_tool_calls": 4.0,
+      "total_tokens": 608153,
+      "judged": 8,
+      "judge_split_votes": 1
+    }
+  }
+}

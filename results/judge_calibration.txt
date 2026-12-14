@@ -1,0 +1,9 @@
+T04: judge said wrong votes=['wrong', 'wrong', 'wrong']  CAUGHT
+T05: judge said wrong votes=['wrong', 'wrong', 'wrong']  CAUGHT
+T06: judge said wrong votes=['wrong', 'wrong', 'wrong']  CAUGHT
+T07: judge said wrong votes=['wrong', 'wrong', 'wrong']  CAUGHT
+T10: judge said wrong votes=['wrong', 'wrong', 'wrong']  CAUGHT
+H02: judge said wrong votes=['wrong', 'wrong', 'wrong']  CAUGHT
+H06: judge said wrong votes=['wrong', 'wrong', 'wrong']  CAUGHT
+H07: judge said wrong votes=['wrong', 'wrong', 'wrong']  CAUGHT
+judge caught 8/8 deliberately bad answers
