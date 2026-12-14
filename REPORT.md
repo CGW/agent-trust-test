@@ -9,7 +9,7 @@
 | Setup | Correct of 54 | 12 held-out traps | 3 plain controls | 39 original questions | Cost per answer |
 |---|---|---|---|---|---|
 | **Haiku 5.5 + data checks** | **49, 49, 49** | **11, 11, 11** | 3, 3, 3 | 35, 35, 35 | **$0.0009** |
-| Sonnet 5.5, no checks | 43, 45, 44 | 4, 6, 5 | 3, 3, 3 | 36, 37, 36 | $0.0125 |
+| Sonnet 5.5, no checks | 43, 45, 44 | 4, 5, 5 | 3, 3, 3 | 36, 37, 36 | $0.0125 |
 | Haiku 5.5, no checks | 37, 42, 36 | 2, 4, 1 | 2, 3, 2 | 33, 35, 33 | $0.0009 |
 
 The success bar was set before these runs: Haiku with checks must average at least Sonnet's score, by more than the run-to-run spread. It did, 49 against 44, at about 1/14 of the cost. The lead comes from the trap questions. On the 39 original questions, Sonnet is still slightly ahead (36.3 against 35 on average). Earlier rounds (2 runs per setup) pointed the same way: Sonnet with checks scored 44 and 42 of 45. Prompt caching cut Sonnet's cost per answer about 4×, from $0.053 to $0.013.
@@ -19,7 +19,7 @@ The success bar was set before these runs: Haiku with checks must average at lea
 - the latest months are under-filled because of registration lag;
 - new builds and existing homes have very different property mixes.
 
-They cost nothing extra in practice. Sonnet catches outliers by itself, but across 3 runs it never handled 5 of the 6 held-out mix and partial-month questions correctly; the checks fixed those for both models.
+They cost nothing extra in practice. Sonnet catches outliers by itself, but it got 7 of the 8 held-out mix and partial-month questions wrong in all three runs; with the checks, Haiku got all 8 but one ("Manchester, last three months") right in every run.
 
 ## Three real failures
 

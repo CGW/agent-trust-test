@@ -11,7 +11,7 @@ The full write-up is in **[REPORT.md](REPORT.md)**.
 | Setup | Correct of 54 | 12 held-out traps | 3 plain controls | Cost per answer |
 |---|---|---|---|---|
 | **Haiku 5.5 + data checks** | **49, 49, 49** | **11, 11, 11** | 3, 3, 3 | **$0.0009** |
-| Sonnet 5.5, no checks | 43, 45, 44 | 4, 6, 5 | 3, 3, 3 | $0.0125 |
+| Sonnet 5.5, no checks | 43, 45, 44 | 4, 5, 5 | 3, 3, 3 | $0.0125 |
 | Haiku 5.5, no checks | 37, 42, 36 | 2, 4, 1 | 2, 3, 2 | $0.0009 |
 
 Costs are at Anthropic's public list prices (checked 14 Dec 2026). The 15 held-out questions were written and hashed before any run on them; 6 were written before the data checks existed. On the 39 original questions Sonnet is still slightly ahead (36.3 against 35). Earlier rounds (cheat-sheet versions, a confidence-based router, Sonnet with checks, no caching) are in `results/` and described in the report.
