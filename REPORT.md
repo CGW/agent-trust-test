@@ -34,7 +34,7 @@ They cost nothing extra in practice. Sonnet catches outliers by itself, but it g
 - **Not fixed:** "How many homes were sold in Manchester in the last three months?" beat every setup. On the 39 original questions, Haiku with checks still averages about 1 fewer correct than Sonnet.
 - **The test itself had bugs:** 5 errors in my questions and keys, two of them because "London" means both a town and a county. Each correction is logged in `answer_key.json` with its SQL. It's a reminder that evals need evals.
 
-## What I'd build next as the PM
+## What I'd build next for the product
 
 1. **Checks as a product surface:** outlier, freshness and mix notes shown to the user next to the answer, not just to the model. That makes trust visible.
 2. **Eval sets from real questions,** in Langfuse, with the failure types above as tags. Every new context rule ships only if the eval doesn't regress.
