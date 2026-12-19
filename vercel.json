@@ -6,12 +6,12 @@
     {
       "source": "/",
       "destination": "https://cgw-portfolio.vercel.app/clickhouse/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/(.*)",
       "destination": "https://cgw-portfolio.vercel.app/clickhouse/",
-      "permanent": false
+      "permanent": true
     }
   ]
 }
